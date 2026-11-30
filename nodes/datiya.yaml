@@ -92,22 +92,6 @@ proxies:
   udp: true
   sni: px.ads.linkedin.com
   skip-cert-verify: true
-- name: 🇭🇰 香港
-  server: jp2mqtt.jumpernode.site
-  port: 443
-  type: vless
-  uuid: 330a570e-c0ba-4a9d-8e37-d20540cc8eaa
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "KBPuCiAKJQQtlsodm5MIBFfYf-TGsrjCK5GGJzJJli4"
-    short-id: "6a3c0a718181"
-  servername: stg.nvbugspro.nvidia.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - name: 🇮🇹 意大利2
   server: 202.50.253.18
   port: 19999
@@ -283,6 +267,39 @@ proxies:
     headers:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
+  udp: true
+- name: 🇭🇰 香港
+  server: 216.236.51.44
+  port: 1891
+  type: vless
+  uuid: e9923122-5d88-43f1-8548-5771d7750ef5
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  servername: senflarelink-node-71i.pages.dev
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /
+    headers:
+      Host: senflarelink-node-71i.pages.dev
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇭🇰 香港3
+  server: 38.207.172.59
+  port: 28418
+  type: vless
+  uuid: e6552569-97ce-430c-a324-53ad1c546e05
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "mfxE6lW_fuPZKWtrySdTx9HOh0vtX3-7aMiYDCh2YCA"
+    short-id: "ddd21e20"
+  servername: op.gg
+  client-fingerprint: chrome
+  network: tcp
   udp: true
 - name: 🇮🇹 意大利_2
   server: 202.50.253.63
@@ -570,7 +587,7 @@ proxies:
       Host: senflarelink-node-71i.pages.dev
     v2ray-http-upgrade: false
   udp: true
-- name: 🇭🇰 香港3
+- name: 🇭🇰 香港3_2
   server: 38.207.172.59
   port: 28418
   type: vless
@@ -872,7 +889,7 @@ proxies:
       Host: senflarelink-node-71i.pages.dev
     v2ray-http-upgrade: false
   udp: true
-- name: 🇭🇰 香港3_2
+- name: 🇭🇰 香港3_3
   server: 38.207.172.59
   port: 28418
   type: vless
