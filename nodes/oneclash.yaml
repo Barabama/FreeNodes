@@ -1,150 +1,175 @@
 proxies:
-- name: 🇺🇸_US_美国_1
-  type: vmess
-  server: 104.20.247.40
-  port: 80
-  cipher: auto
-  uuid: 078c86a6-8dde-4dcc-a08e-378990a8b3b2
-  alterId: 0
-  sni: ''
-  network: ws
-- name: 🇨🇳_CN_中国_1
-  type: vmess
-  server: 183.240.235.166
-  port: 41490
-  cipher: auto
-  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
-  alterId: 64
-  sni: ''
-  network: tcp
-- name: 🇺🇸_US_美国->🇨🇳_CN_中国
-  type: vmess
-  server: 104.19.21.63
-  port: 2086
-  cipher: auto
-  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
-  alterId: 0
-  sni: ip11.freegradely.xyz
-  network: ws
-- name: 🇺🇸_US_美国->🇪🇸_ES_西班牙
-  type: vmess
-  server: 104.17.184.120
-  port: 80
-  cipher: auto
-  uuid: 078c86a6-8dde-4dcc-a08e-378990a8b3b2
-  alterId: 0
-  sni: ''
-  network: ws
-- name: 🇺🇸_US_美国_2
-  type: vmess
-  server: 104.19.42.49
-  port: 8080
-  cipher: auto
-  uuid: c0453a16-67e9-4eab-bdc9-b9624ad6bd29
-  alterId: 0
-  sni: ''
-  network: ws
-- name: 🇺🇸_US_美国_3
-  type: vmess
-  server: 104.19.46.233
-  port: 2086
-  cipher: auto
-  uuid: 29eebb60-b27b-4a9d-bba5-947763d9205e
-  alterId: 0
-  sni: ''
-  network: ws
 - name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_1
+  port: 2082
+  server: 190.93.245.16
   type: vmess
-  server: 104.19.123.11
-  port: 2086
-  cipher: auto
-  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
-  alterId: 0
-  sni: ip11.freegradely.xyz
   network: ws
-- name: 🇺🇸_US_美国_4
-  type: vmess
-  server: 104.19.38.10
-  port: 80
-  cipher: auto
-  uuid: d726eb31-0c9e-49f9-8968-59c06f4ea15c
-  alterId: 0
-  sni: ''
-  network: ws
-- name: 🇨🇳_CN_中国_2
-  type: vmess
-  server: 183.236.51.23
-  port: 51707
-  cipher: auto
-  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
-  alterId: 64
-  network: tcp
-- name: 🇨🇳_CN_中国->🇺🇸_US_美国_1
-  type: vmess
-  server: 183.240.235.164
-  port: 32998
-  cipher: auto
-  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
-  alterId: 64
-  network: tcp
-- name: 🇺🇸_US_美国_5
-  type: vmess
-  server: 162.159.136.98
-  port: 80
-  cipher: auto
-  uuid: f1b6bc05-40dd-4180-ca18-b05288fd33bb
-  alterId: 0
-  sni: ''
-  network: ws
-- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_2
-  type: vmess
-  server: 104.20.17.186
-  port: 2086
-  cipher: auto
-  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
-  alterId: 0
-  sni: ip11.freegradely.xyz
-  network: ws
-- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_3
-  type: vmess
-  server: 104.18.57.111
-  port: 2086
-  cipher: auto
-  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
-  alterId: 0
-  sni: ''
-  network: ws
-- name: 🇰🇷_KR_韩国->🇺🇸_US_美国
-  type: trojan
-  server: 116.47.10.236
-  port: 27335
   udp: true
-  password: moist
-  sni: trojan.freenods.sbs
-  network: ws
-- name: 🇨🇳_CN_中国->🇺🇸_US_美国_2
-  type: trojan
-  server: 223.113.54.154
-  port: 23621
-  password: RmdXQRXg
-- name: 🇨🇳_CN_中国->🇳🇱_NL_荷兰
-  type: vmess
-  server: mmjp11.micloud.buzz
-  port: 46011
-  cipher: auto
-  uuid: e0affd30-6517-4f32-a2bd-71faab70b40a
-  alterId: 0
   sni: ''
-  network: ws
-- name: 🇨🇳_CN_中国_3
-  type: vmess
-  server: 120.232.153.27
-  port: 50582
+  skip-cert-verify: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
   cipher: auto
-  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
-  alterId: 64
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇨🇷_CR_哥斯达黎加->🇨🇦_CA_加拿大_1
+  port: 2082
+  server: 190.93.246.178
+  type: vmess
+  network: ws
+  udp: true
+  sni: ''
+  skip-cert-verify: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_2
+  port: 2082
+  server: 190.93.245.76
+  type: vmess
+  network: ws
+  udp: true
+  sni: ''
+  skip-cert-verify: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_3
+  port: 2082
+  server: 190.93.244.33
+  type: vmess
+  network: ws
+  udp: true
+  sni: ''
+  skip-cert-verify: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇦🇺_AU_澳大利亚->🇺🇸_US_美国
+  port: 21741
+  server: 82.115.16.179
+  type: vmess
   network: tcp
+  udp: true
+  sni: ''
+  cipher: auto
+  uuid: 8a84e500-fc09-418c-a0f6-865320566b81
+  alterId: 0
+  fingerprint: ''
+- name: 🇱🇺_LU_卢森堡->🇨🇦_CA_加拿大
+  port: 2082
+  server: 188.42.88.198
+  type: vmess
+  network: ws
+  udp: true
+  sni: ''
+  skip-cert-verify: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_4
+  port: 2082
+  server: 190.93.244.64
+  type: vmess
+  network: ws
+  udp: true
+  sni: ''
+  skip-cert-verify: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇺🇸_US_美国
+  port: 2082
+  server: 104.26.0.66
+  type: vmess
+  network: ws
+  udp: true
+  ws-opts:
+    path: github.com/Alvin9999
+    headers:
+      host: e4.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
 - name: 🇫🇷_FR_法国
+  port: 2082
+  server: 146.19.21.61
+  type: vmess
+  network: ws
+  udp: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇨🇷_CR_哥斯达黎加->🇨🇦_CA_加拿大_2
+  port: 2082
+  server: 190.93.246.196
+  type: vmess
+  network: ws
+  udp: true
+  sni: ''
+  skip-cert-verify: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇯🇵_JP_日本->🇨🇦_CA_加拿大
+  port: 2082
+  server: 156.238.18.33
+  type: vmess
+  network: ws
+  udp: true
+  sni: ''
+  skip-cert-verify: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇳🇱_NL_荷兰->🇨🇦_CA_加拿大
+  port: 2082
+  server: 45.131.208.116
+  type: vmess
+  network: ws
+  udp: true
+  ws-opts:
+    path: /github.com/Alvin9999
+    headers:
+      host: ip18.6929198.xyz
+  cipher: auto
+  uuid: 5f3f09ad-89cb-4e94-a7ad-aa8239913555
+  alterId: 0
+- name: 🇫🇷_FR_法国_2
   type: vless
   server: fr.noooo.win
   port: 443
@@ -161,7 +186,7 @@ proxies:
   tls: false
   skip-cert-verify: true
   udp: true
-- name: 🇺🇸_US_美国
+- name: 🇺🇸_US_美国_2
   type: vmess
   server: 82.198.246.214
   port: 180
@@ -224,7 +249,7 @@ proxies:
   tls: false
   skip-cert-verify: true
   udp: true
-- name: 🇺🇸_US_美国_1_2
+- name: 🇺🇸_US_美国_1
   type: vmess
   server: 82.198.246.250
   port: 180
@@ -272,7 +297,7 @@ proxies:
   tls: false
   skip-cert-verify: true
   udp: true
-- name: 🇺🇸_US_美国_3_2
+- name: 🇺🇸_US_美国_3
   type: trojan
   server: 90081bb25c.node.tro.cac.cab
   port: 48697
@@ -280,4 +305,299 @@ proxies:
   sni: gh.01.naiun.bilibili.com
   skip-cert-verify: true
   tls: false
+  udp: true
+- name: 🇨🇳_CN_中国->🇯🇵_JP_日本
+  type: ss
+  server: 121.46.230.137
+  port: 65443
+  cipher: aes-256-cfb
+  password: 7eadc6dbe2ae
+  skip-cert-verify: true
+  udp: true
+- name: 🇺🇸_US_美国_4
+  type: vmess
+  server: 165.140.217.2
+  port: 443
+  uuid: b65a2d69-5634-42a2-e4be-54e8a6176900
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  udp: true
+- name: 🇺🇸_US_美国_1_2
+  type: vless
+  server: 104.17.25.208
+  port: 2096
+  uuid: 42c62a5a-cd31-4551-80ef-908732370287
+  network: ws
+  servername: fq.jp188.dpdns.org
+  tls: true
+  client-fingerprint: chrome
+  ws-opts:
+    path: /proxyip=154.17.22.207,69.63.210.157,134.195.211.13,172.236.245.153,209.146.115.209,64.186.224.194,149.28.94.52,107.151.188.57
+    headers:
+      Host: fq.jp188.dpdns.org
+  skip-cert-verify: true
+  udp: true
+- name: 🇮🇪_IE_爱尔兰
+  type: ss
+  server: 54.171.218.140
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  skip-cert-verify: true
+  udp: true
+- name: 🇨🇳_CN_中国
+  type: vmess
+  server: 112.132.215.108
+  port: 50002
+  uuid: 418048af-a293-4b99-9b0c-98ca3580dd24
+  alterId: 64
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  udp: true
+- name: 🇩🇪_DE_德国
+  type: vless
+  server: 2.59.134.226
+  port: 443
+  uuid: 88281d02-b387-4fe3-918e-26ed331e6d08
+  servername: rich-falcon.cdn.cachefleet.com
+  tls: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  reality-opts:
+    public-key: "1sSmdw90uTiGuitDvp_q8zcXTcHXKQS3IVjA7T1UNiY"
+  skip-cert-verify: true
+  udp: true
+- name: 🇭🇰_HK_中国香港_3
+  type: vmess
+  server: v10.hdacd.com
+  port: 30807
+  uuid: cbb3f877-d1fb-344c-87a9-d153bffd5484
+  alterId: 2
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  udp: true
+- name: 🇭🇰_HK_中国香港->🇫🇷_FR_法国
+  type: vmess
+  server: v35.hdacd.com
+  port: 30835
+  uuid: cbb3f877-d1fb-344c-87a9-d153bffd5484
+  alterId: 2
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  udp: true
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国
+  type: ss
+  server: 121.46.230.232
+  port: 65443
+  cipher: aes-256-cfb
+  password: 7eadc6dbe2ae
+  skip-cert-verify: true
+  udp: true
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国_1
+  type: vless
+  server: jp.sofast.live
+  port: 52683
+  uuid: 5aaa5259-f924-4682-a4a3-149d472a9dcc
+  tls: false
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  udp: true
+- name: 🇭🇰_HK_中国香港->🇺🇸_US_美国
+  type: vmess
+  server: v4.hdacd.com
+  port: 30804
+  uuid: cbb3f877-d1fb-344c-87a9-d153bffd5484
+  alterId: 2
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  udp: true
+- name: 🇱🇻_LV_拉脱维亚
+  type: vless
+  server: 195.123.213.28
+  port: 443
+  uuid: 02fcc1a4-ee90-4970-8bbb-4ffaa8109d24
+  servername: www.cloudflare.com
+  tls: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "NMgy1XgCSXExOg6Tg8xG9lCWttMF6sjdpB41lZy6FWo"
+    short-id: "5c256336e3b673fa"
+  skip-cert-verify: true
+  udp: true
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国_2
+  type: ss
+  server: 121.46.230.233
+  port: 65443
+  cipher: aes-256-cfb
+  password: 7eadc6dbe2ae
+  skip-cert-verify: true
+  udp: true
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国_3
+  type: vless
+  server: us22.sofast.live
+  port: 58011
+  uuid: 0afc6426-606c-48e7-bd70-3c424a416842
+  tls: false
+  client-fingerprint: chrome
+  skip-cert-verify: true
+  udp: true
+- name: 🇨🇳_CN_中国->🇰🇷_KR_韩国
+  type: ss
+  server: 121.46.230.138
+  port: 65443
+  cipher: aes-256-cfb
+  password: 7eadc6dbe2ae
+  skip-cert-verify: true
+  udp: true
+- name: 🇹🇼_TW_中国台湾->🇫🇮_FI_芬兰
+  type: vless
+  server: brightharbor.download
+  port: 443
+  uuid: 6429d27e-a7d4-4e04-ae57-e88243fbbfe3
+  servername: localhost
+  tls: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "F2VfBr2UmjDTErB_oruvW5aIvzH_xGfM2AW5_w-DF0I"
+  skip-cert-verify: true
+  udp: true
+- name: 🇭🇰_HK_中国香港->🇩🇪_DE_德国
+  type: vmess
+  server: v33.hdacd.com
+  port: 30833
+  uuid: cbb3f877-d1fb-344c-87a9-d153bffd5484
+  alterId: 2
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  udp: true
+- name: 🇭🇰_HK_中国香港->🇬🇧_GB_英国
+  type: vmess
+  server: v36.hdacd.com
+  port: 30836
+  uuid: cbb3f877-d1fb-344c-87a9-d153bffd5484
+  alterId: 2
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  udp: true
+- name: 🇳🇱_NL_荷兰->🇲🇩_MD_摩尔多瓦
+  type: vless
+  server: 31.59.150.174
+  port: 9443
+  uuid: 92089155-6602-4122-86d4-fe6de20e8c4d
+  servername: hotcoals.aeternavpn.space
+  tls: true
+  flow: xtls-rprx-vision
+  client-fingerprint: firefox
+  reality-opts:
+    public-key: "RWu6ktBE4DFbUz_prmz-5KuolLhO53ehh19mNxhP-wI"
+    short-id: "a1b2c3d4"
+  skip-cert-verify: true
+  udp: true
+- name: 🇺🇸_US_美国_2_3
+  type: vmess
+  server: www.shopify.com
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+  udp: true
+- name: 🇯🇵_JP_日本
+  type: vmess
+  server: 38.47.121.14
+  port: 49432
+  uuid: ce94f204-ffa6-4fa8-a1dc-ecfccfd463cb
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  network: http
+  udp: true
+- name: 🇺🇸_US_美国->🇯🇵_JP_日本
+  type: vless
+  server: 130.12.102.125
+  port: 443
+  uuid: 6429d27e-a7d4-4e04-ae57-e88243fbbfe3
+  servername: localhost
+  tls: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "F2VfBr2UmjDTErB_oruvW5aIvzH_xGfM2AW5_w-DF0I"
+  skip-cert-verify: true
+  udp: true
+- name: 🇲🇾_MY_马来西亚
+  type: ss
+  server: 118.107.222.231
+  port: 65443
+  cipher: aes-256-cfb
+  password: 7eadc6dbe2ae
+  skip-cert-verify: true
+  udp: true
+- name: 🇩🇪_DE_德国_1
+  type: vless
+  server: 176.96.138.122
+  port: 443
+  uuid: b229d38c-35ec-4a0b-9c86-8fceba243d6c
+  servername: plucky-xenon.cdn.cachefleet.com
+  tls: true
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
+  reality-opts:
+    public-key: "O_YZOJVON0LE1U01hAtNUOVRy7z6fkBUXbMtpCGoGEg"
+  skip-cert-verify: true
+  udp: true
+- name: 🇭🇰_HK_中国香港->🇯🇵_JP_日本
+  type: vmess
+  server: v6.hdacd.com
+  port: 30806
+  uuid: cbb3f877-d1fb-344c-87a9-d153bffd5484
+  alterId: 2
+  cipher: auto
+  tls: false
+  skip-cert-verify: true
+  udp: true
+- name: 🇷🇺_RU_俄罗斯->🇰🇿_KZ_哈萨克斯坦
+  type: vless
+  server: 82.202.157.181
+  port: 9882
+  uuid: 5d16ac22-6eea-426f-b778-6f4c2961faef
+  network: grpc
+  servername: dl.google.com
+  tls: true
+  client-fingerprint: firefox
+  grpc-opts:
+    grpc-service-name: grpc-tunnel
+  reality-opts:
+    public-key: "bnRIb3Er1i-K6NGGByCO9UbGfOvu43ZoiK7ulPd1SzU"
+    short-id: "aa"
+  skip-cert-verify: true
+  udp: true
+- name: 🇺🇸_US_美国->🇯🇵_JP_日本_1
+  type: vless
+  server: 130.12.102.26
+  port: 443
+  uuid: 6429d27e-a7d4-4e04-ae57-e88243fbbfe3
+  servername: localhost
+  tls: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "F2VfBr2UmjDTErB_oruvW5aIvzH_xGfM2AW5_w-DF0I"
+  skip-cert-verify: true
   udp: true

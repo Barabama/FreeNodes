@@ -1,32 +1,49 @@
 proxies:
+- type: vmess
+  name: 🇺🇸_US_美国_IPV4
+  server: 172.245.106.236
+  port: 52080
+  uuid: 069b590d-895b-4707-bf71-7c204c3f6e77
+  cipher: auto
+  alterId: 0
+  tls: false
+  servername: down-cdn.dingtalk.com
+  sni: down-cdn.dingtalk.com
+  network: http
+  http-opts:
+    path:
+    - /x
+    headers:
+      Host:
+      - down-cdn.dingtalk.com
 - type: ss
   name: 🇩🇪_DE_德国_IPV4
-  server: 47.254.170.95
+  server: 47.254.171.1
   port: 443
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   cipher: 2022-blake3-chacha20-poly1305
   tls: false
   skip-cert-verify: false
 - type: vless
-  name: 🇺🇸_US_美国_IPV4
-  server: 172.235.32.253
+  name: 🇺🇸_US_美国_IPV4 (2)
+  server: 172.233.139.212
   port: 443
-  uuid: 62fe4c8e-2620-478c-9c39-3d4e12848ff4
+  uuid: b21a60ef-9042-42c8-bb13-160528ea19c6
   tls: true
   servername: itunes.apple.com
   sni: itunes.apple.com
   skip-cert-verify: false
   client-fingerprint: chrome
   reality-opts:
-    public-key: "r__vI0YVD9j6Fttsb4aZ0TwvUggV493v6GILKXWIZwA"
-    short-id: "ac184496"
+    public-key: "bRB-Z_UOQ_sk8UFczAjrpkgKIg6cVdTNGnsyC7vAoyg"
+    short-id: "7a87386b"
   network: ws
   ws-opts:
     path: /ws
     headers:
       Host: itunes.apple.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (2)
+  name: 🇺🇸_US_美国_IPV4 (3)
   server: 137.175.82.42
   port: 20022
   password: dongtaiwang.com
@@ -50,7 +67,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: vless
-  name: 🇺🇸_US_美国_IPV4 (3)
+  name: 🇺🇸_US_美国_IPV4 (4)
   server: 172.236.231.45
   port: 443
   uuid: 4c4f7955-3b05-4795-b3b7-6c83b7f82b0f
@@ -68,7 +85,7 @@ proxies:
     headers:
       Host: itunes.apple.com
 - type: vless
-  name: 🇺🇸_US_美国_IPV4 (4)
+  name: 🇺🇸_US_美国_IPV4 (5)
   server: 172.235.51.71
   port: 443
   uuid: 3c17ead6-201a-4fba-8246-6327b911a1be
@@ -96,17 +113,16 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: anytls
-  name: 🇭🇰_HK_香港_IPV4
-  server: 5641sdds.df6h451rh.xin
+  name: 🇹🇼_TW_台湾_IPV4 (3)
+  server: rtifgjdr.df6h451rh.xin
   port: 443
-  password: 0324fbc29561
+  password: 2902c46c8493
   tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
+  servername: docs.microsoft.com
+  sni: docs.microsoft.com
   skip-cert-verify: true
-  client-fingerprint: chrome
 - type: anytls
-  name: 🇭🇰_HK_香港_IPV4 (2)
+  name: 🇭🇰_HK_香港_IPV4
   server: ibsdsf.df6h451rh.xin
   port: 443
   password: 2902c46c8493
@@ -115,7 +131,7 @@ proxies:
   sni: docs.microsoft.com
   skip-cert-verify: true
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (5)
+  name: 🇺🇸_US_美国_IPV4 (6)
   server: 137.175.82.41
   port: 20022
   password: dongtaiwang.com
@@ -129,7 +145,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (6)
+  name: 🇺🇸_US_美国_IPV4 (7)
   server: 38.6.222.132
   port: 11008
   password: dongtaiwang.com
@@ -143,7 +159,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (7)
+  name: 🇺🇸_US_美国_IPV4 (8)
   server: 38.6.222.131
   port: 11008
   password: dongtaiwang.com
@@ -156,6 +172,21 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
+- type: vmess
+  name: 🇺🇸 机场推荐:dafei.de 美国 26_IPV4
+  server: www.shopify.com
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
 - type: hysteria
   name: 🇫🇷_FR_法国_IPV4
   server: 62.210.124.132
@@ -171,7 +202,43 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: vless
-  name: 🇺🇸_US_美国_IPV4 (8)
+  name: 🇺🇸_US_美国_IPV4 (9)
+  server: 172.236.227.60
+  port: 443
+  uuid: 3c8a110d-f04d-4f0e-9579-fd00631b8830
+  tls: true
+  servername: itunes.apple.com
+  sni: itunes.apple.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "BHBzo_I0M-sChoOqTyOczYBP8l1L_dkmB6u3ijAOaGo"
+    short-id: "664c1530"
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- type: vless
+  name: 🇺🇸_US_美国_IPV4 (10)
+  server: 172.233.142.149
+  port: 443
+  uuid: 61e3954d-0d66-4b69-b6cd-9b4fc2352303
+  tls: true
+  servername: itunes.apple.com
+  sni: itunes.apple.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "f9D1ZzG6vP1HgjCaCIutbykWkab8VEDuitwuwaeuBgY"
+    short-id: "4206512a"
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- type: vless
+  name: 🇺🇸_US_美国_IPV4 (11)
   server: 172.236.241.130
   port: 443
   uuid: 21117a67-21c2-4e2a-ba8f-bc49e23b0ae8
@@ -183,6 +250,24 @@ proxies:
   reality-opts:
     public-key: "ibi0jOH5SfYhh7ycxdBrqq5oN4ajN3-dNiHKWC2VYWs"
     short-id: "51ecfe9e"
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- type: vless
+  name: 🇺🇸_US_美国_IPV4 (12)
+  server: 172.233.129.172
+  port: 443
+  uuid: 40a4b915-5e6f-4316-9bb1-e899f30608e3
+  tls: true
+  servername: itunes.apple.com
+  sni: itunes.apple.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4"
+    short-id: "5818adc3"
   network: ws
   ws-opts:
     path: /ws
@@ -205,7 +290,7 @@ proxies:
     headers:
       Host: guanwang.awsno.com
 - type: vmess
-  name: 🇺🇸_US_美国_IPV4 (9)
+  name: 🇺🇸_US_美国_IPV4 (13)
   server: 104.18.42.163
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -269,7 +354,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (3)
-  server: 202.50.253.90
+  server: 202.50.253.63
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -307,50 +392,51 @@ proxies:
   cipher: aes-256-gcm
   tls: false
   skip-cert-verify: false
-- type: ss
-  name: 🇮🇹_IT_意大利_IPV4 (8)
-  server: 202.50.253.81
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
+- type: vmess
+  name: 🇺🇸_US_美国_IPV4_2
+  server: 172.245.106.236
+  port: 52080
+  uuid: 069b590d-895b-4707-bf71-7c204c3f6e77
+  cipher: auto
+  alterId: 0
   tls: false
-  skip-cert-verify: false
-- type: ss
-  name: 🇮🇹_IT_意大利_IPV4 (9)
-  server: 202.50.253.72
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  tls: false
-  skip-cert-verify: false
+  servername: down-cdn.dingtalk.com
+  sni: down-cdn.dingtalk.com
+  network: http
+  http-opts:
+    path:
+    - /x
+    headers:
+      Host:
+      - down-cdn.dingtalk.com
 - type: ss
   name: 🇩🇪_DE_德国_IPV4_2
-  server: 47.254.170.95
+  server: 47.254.171.1
   port: 443
   password: 8yO3ANWefuuGs1lRKXECQA1FEhxlWFV2ppQMcBaZo5Y=
   cipher: 2022-blake3-chacha20-poly1305
   tls: false
   skip-cert-verify: false
 - type: vless
-  name: 🇺🇸_US_美国_IPV4_2
-  server: 172.235.32.253
+  name: 🇺🇸_US_美国_IPV4 (2)_2
+  server: 172.233.139.212
   port: 443
-  uuid: 62fe4c8e-2620-478c-9c39-3d4e12848ff4
+  uuid: b21a60ef-9042-42c8-bb13-160528ea19c6
   tls: true
   servername: itunes.apple.com
   sni: itunes.apple.com
   skip-cert-verify: false
   client-fingerprint: chrome
   reality-opts:
-    public-key: "r__vI0YVD9j6Fttsb4aZ0TwvUggV493v6GILKXWIZwA"
-    short-id: "ac184496"
+    public-key: "bRB-Z_UOQ_sk8UFczAjrpkgKIg6cVdTNGnsyC7vAoyg"
+    short-id: "7a87386b"
   network: ws
   ws-opts:
     path: /ws
     headers:
       Host: itunes.apple.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (2)_2
+  name: 🇺🇸_US_美国_IPV4 (3)_2
   server: 137.175.82.42
   port: 20022
   password: dongtaiwang.com
@@ -374,7 +460,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: vless
-  name: 🇺🇸_US_美国_IPV4 (3)_2
+  name: 🇺🇸_US_美国_IPV4 (4)_2
   server: 172.236.231.45
   port: 443
   uuid: 4c4f7955-3b05-4795-b3b7-6c83b7f82b0f
@@ -392,7 +478,7 @@ proxies:
     headers:
       Host: itunes.apple.com
 - type: vless
-  name: 🇺🇸_US_美国_IPV4 (4)_2
+  name: 🇺🇸_US_美国_IPV4 (5)_2
   server: 172.235.51.71
   port: 443
   uuid: 3c17ead6-201a-4fba-8246-6327b911a1be
@@ -420,17 +506,16 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: anytls
-  name: 🇭🇰_HK_香港_IPV4_2
-  server: 5641sdds.df6h451rh.xin
+  name: 🇹🇼_TW_台湾_IPV4 (3)_2
+  server: rtifgjdr.df6h451rh.xin
   port: 443
-  password: 0324fbc29561
+  password: 2902c46c8493
   tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
+  servername: docs.microsoft.com
+  sni: docs.microsoft.com
   skip-cert-verify: true
-  client-fingerprint: chrome
 - type: anytls
-  name: 🇭🇰_HK_香港_IPV4 (2)_2
+  name: 🇭🇰_HK_香港_IPV4_2
   server: ibsdsf.df6h451rh.xin
   port: 443
   password: 2902c46c8493
@@ -439,7 +524,7 @@ proxies:
   sni: docs.microsoft.com
   skip-cert-verify: true
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (5)_2
+  name: 🇺🇸_US_美国_IPV4 (6)_2
   server: 137.175.82.41
   port: 20022
   password: dongtaiwang.com
@@ -453,7 +538,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (6)_2
+  name: 🇺🇸_US_美国_IPV4 (7)_2
   server: 38.6.222.132
   port: 11008
   password: dongtaiwang.com
@@ -467,7 +552,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (7)_2
+  name: 🇺🇸_US_美国_IPV4 (8)_2
   server: 38.6.222.131
   port: 11008
   password: dongtaiwang.com
@@ -480,6 +565,21 @@ proxies:
   up: '11'
   down: '55'
   auth-str: dongtaiwang.com
+- type: vmess
+  name: 🇺🇸 机场推荐:dafei.de 美国 26_IPV4_2
+  server: www.shopify.com
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
 - type: hysteria
   name: 🇫🇷_FR_法国_IPV4_2
   server: 62.210.124.132
@@ -495,7 +595,43 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: vless
-  name: 🇺🇸_US_美国_IPV4 (8)_2
+  name: 🇺🇸_US_美国_IPV4 (9)_2
+  server: 172.236.227.60
+  port: 443
+  uuid: 3c8a110d-f04d-4f0e-9579-fd00631b8830
+  tls: true
+  servername: itunes.apple.com
+  sni: itunes.apple.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "BHBzo_I0M-sChoOqTyOczYBP8l1L_dkmB6u3ijAOaGo"
+    short-id: "664c1530"
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- type: vless
+  name: 🇺🇸_US_美国_IPV4 (10)_2
+  server: 172.233.142.149
+  port: 443
+  uuid: 61e3954d-0d66-4b69-b6cd-9b4fc2352303
+  tls: true
+  servername: itunes.apple.com
+  sni: itunes.apple.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "f9D1ZzG6vP1HgjCaCIutbykWkab8VEDuitwuwaeuBgY"
+    short-id: "4206512a"
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- type: vless
+  name: 🇺🇸_US_美国_IPV4 (11)_2
   server: 172.236.241.130
   port: 443
   uuid: 21117a67-21c2-4e2a-ba8f-bc49e23b0ae8
@@ -507,6 +643,24 @@ proxies:
   reality-opts:
     public-key: "ibi0jOH5SfYhh7ycxdBrqq5oN4ajN3-dNiHKWC2VYWs"
     short-id: "51ecfe9e"
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- type: vless
+  name: 🇺🇸_US_美国_IPV4 (12)_2
+  server: 172.233.129.172
+  port: 443
+  uuid: 40a4b915-5e6f-4316-9bb1-e899f30608e3
+  tls: true
+  servername: itunes.apple.com
+  sni: itunes.apple.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "LWfC_chpo4uDtzJ9VVnuTcf6zTzWKx-LCJAE2Ltl7h4"
+    short-id: "5818adc3"
   network: ws
   ws-opts:
     path: /ws
@@ -529,7 +683,7 @@ proxies:
     headers:
       Host: guanwang.awsno.com
 - type: vmess
-  name: 🇺🇸_US_美国_IPV4 (9)_2
+  name: 🇺🇸_US_美国_IPV4 (13)_2
   server: 104.18.42.163
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -593,7 +747,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (3)_2
-  server: 202.50.253.90
+  server: 202.50.253.63
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -626,22 +780,6 @@ proxies:
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (7)_2
   server: 202.50.253.99
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  tls: false
-  skip-cert-verify: false
-- type: ss
-  name: 🇮🇹_IT_意大利_IPV4 (8)_2
-  server: 202.50.253.81
-  port: 19999
-  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
-  cipher: aes-256-gcm
-  tls: false
-  skip-cert-verify: false
-- type: ss
-  name: 🇮🇹_IT_意大利_IPV4 (9)_2
-  server: 202.50.253.72
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
