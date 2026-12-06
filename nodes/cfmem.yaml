@@ -1,18 +1,4 @@
 proxies:
-- type: tuic
-  name: 🇺🇸_US_美国_IPV4
-  server: quick2.634570.xyz
-  port: 33556
-  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
-  password: alvin9999.com
-  tls: true
-  servername: quick2.634570.xyz
-  sni: quick2.634570.xyz
-  skip-cert-verify: false
-  alpn:
-  - h3
-  congestion-controller: cubic
-  udp-relay-mode: native
 - type: ss
   name: 🇩🇪_DE_德国_IPV4
   server: 47.254.149.88
@@ -22,7 +8,7 @@ proxies:
   tls: false
   skip-cert-verify: false
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (2)
+  name: 🇺🇸_US_美国_IPV4
   server: 137.175.82.42
   port: 20022
   password: dongtaiwang.com
@@ -46,16 +32,6 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: anytls
-  name: 🇹🇼_TW_台湾_IPV4 (2)
-  server: a54ge.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  tls: true
-  servername: docs.microsoft.com
-  sni: docs.microsoft.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- type: anytls
   name: 🇭🇰_HK_香港_IPV4
   server: 5641sdds.df6h451rh.xin
   port: 443
@@ -66,7 +42,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: anytls
-  name: 🇹🇼_TW_台湾_IPV4 (3)
+  name: 🇹🇼_TW_台湾_IPV4 (2)
   server: rtifgjdr.df6h451rh.xin
   port: 443
   password: 2902c46c8493
@@ -74,17 +50,8 @@ proxies:
   servername: docs.microsoft.com
   sni: docs.microsoft.com
   skip-cert-verify: true
-- type: anytls
-  name: 🇭🇰_HK_香港_IPV4 (2)
-  server: ibsdsf.df6h451rh.xin
-  port: 443
-  password: 2902c46c8493
-  tls: true
-  servername: docs.microsoft.com
-  sni: docs.microsoft.com
-  skip-cert-verify: true
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (3)
+  name: 🇺🇸_US_美国_IPV4 (2)
   server: 137.175.82.41
   port: 20022
   password: dongtaiwang.com
@@ -98,7 +65,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (4)
+  name: 🇺🇸_US_美国_IPV4 (3)
   server: 38.6.222.132
   port: 11008
   password: dongtaiwang.com
@@ -112,7 +79,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (5)
+  name: 🇺🇸_US_美国_IPV4 (4)
   server: 38.6.222.131
   port: 11008
   password: dongtaiwang.com
@@ -171,7 +138,7 @@ proxies:
     headers:
       Host: guanwang.awsno.com
 - type: vmess
-  name: 🇺🇸_US_美国_IPV4 (6)
+  name: 🇺🇸_US_美国_IPV4 (5)
   server: 104.18.42.163
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -201,15 +168,22 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- type: anytls
-  name: 🇹🇼_TW_台湾->🇺🇸_US_美国_IPV4
-  server: sdf65h46wr.df6h451rh.xin
+- type: vmess
+  name: 🇺🇸 机场推荐:dafei.de 美国 15_IPV4
+  server: 172.67.190.164
   port: 443
-  password: 0324fbc29561
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
   tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
-  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4
   server: 202.50.253.27
@@ -236,7 +210,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (4)
-  server: 202.50.253.54
+  server: 202.50.253.18
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -244,7 +218,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (5)
-  server: 202.50.253.45
+  server: 202.50.253.54
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -252,7 +226,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (6)
-  server: 202.50.253.99
+  server: 202.50.253.45
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -260,7 +234,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (7)
-  server: 202.50.253.81
+  server: 202.50.253.99
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -268,26 +242,20 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (8)
+  server: 202.50.253.81
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
+- type: ss
+  name: 🇮🇹_IT_意大利_IPV4 (9)
   server: 202.50.253.72
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
   tls: false
   skip-cert-verify: false
-- type: tuic
-  name: 🇺🇸_US_美国_IPV4_2
-  server: quick2.634570.xyz
-  port: 33556
-  uuid: 4aa8b639-21ab-45df-acf3-1b9f9a605e35
-  password: alvin9999.com
-  tls: true
-  servername: quick2.634570.xyz
-  sni: quick2.634570.xyz
-  skip-cert-verify: false
-  alpn:
-  - h3
-  congestion-controller: cubic
-  udp-relay-mode: native
 - type: ss
   name: 🇩🇪_DE_德国_IPV4_2
   server: 47.254.149.88
@@ -297,7 +265,7 @@ proxies:
   tls: false
   skip-cert-verify: false
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (2)_2
+  name: 🇺🇸_US_美国_IPV4_2
   server: 137.175.82.42
   port: 20022
   password: dongtaiwang.com
@@ -321,16 +289,6 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: anytls
-  name: 🇹🇼_TW_台湾_IPV4 (2)_2
-  server: a54ge.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  tls: true
-  servername: docs.microsoft.com
-  sni: docs.microsoft.com
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- type: anytls
   name: 🇭🇰_HK_香港_IPV4_2
   server: 5641sdds.df6h451rh.xin
   port: 443
@@ -341,7 +299,7 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: anytls
-  name: 🇹🇼_TW_台湾_IPV4 (3)_2
+  name: 🇹🇼_TW_台湾_IPV4 (2)_2
   server: rtifgjdr.df6h451rh.xin
   port: 443
   password: 2902c46c8493
@@ -349,17 +307,8 @@ proxies:
   servername: docs.microsoft.com
   sni: docs.microsoft.com
   skip-cert-verify: true
-- type: anytls
-  name: 🇭🇰_HK_香港_IPV4 (2)_2
-  server: ibsdsf.df6h451rh.xin
-  port: 443
-  password: 2902c46c8493
-  tls: true
-  servername: docs.microsoft.com
-  sni: docs.microsoft.com
-  skip-cert-verify: true
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (3)_2
+  name: 🇺🇸_US_美国_IPV4 (2)_2
   server: 137.175.82.41
   port: 20022
   password: dongtaiwang.com
@@ -373,7 +322,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (4)_2
+  name: 🇺🇸_US_美国_IPV4 (3)_2
   server: 38.6.222.132
   port: 11008
   password: dongtaiwang.com
@@ -387,7 +336,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (5)_2
+  name: 🇺🇸_US_美国_IPV4 (4)_2
   server: 38.6.222.131
   port: 11008
   password: dongtaiwang.com
@@ -446,7 +395,7 @@ proxies:
     headers:
       Host: guanwang.awsno.com
 - type: vmess
-  name: 🇺🇸_US_美国_IPV4 (6)_2
+  name: 🇺🇸_US_美国_IPV4 (5)_2
   server: 104.18.42.163
   port: 443
   uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
@@ -476,15 +425,22 @@ proxies:
     path: /hls/cctv5phd.m3u8
     headers:
       Host: guanwang.awsno.com
-- type: anytls
-  name: 🇹🇼_TW_台湾->🇺🇸_US_美国_IPV4_2
-  server: sdf65h46wr.df6h451rh.xin
+- type: vmess
+  name: 🇺🇸 机场推荐:dafei.de 美国 15_IPV4_2
+  server: 172.67.190.164
   port: 443
-  password: 0324fbc29561
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
   tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
-  skip-cert-verify: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4_2
   server: 202.50.253.27
@@ -511,7 +467,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (4)_2
-  server: 202.50.253.54
+  server: 202.50.253.18
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -519,7 +475,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (5)_2
-  server: 202.50.253.45
+  server: 202.50.253.54
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -527,7 +483,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (6)_2
-  server: 202.50.253.99
+  server: 202.50.253.45
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -535,7 +491,7 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (7)_2
-  server: 202.50.253.81
+  server: 202.50.253.99
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
   cipher: aes-256-gcm
@@ -543,6 +499,14 @@ proxies:
   skip-cert-verify: false
 - type: ss
   name: 🇮🇹_IT_意大利_IPV4 (8)_2
+  server: 202.50.253.81
+  port: 19999
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  cipher: aes-256-gcm
+  tls: false
+  skip-cert-verify: false
+- type: ss
+  name: 🇮🇹_IT_意大利_IPV4 (9)_2
   server: 202.50.253.72
   port: 19999
   password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
