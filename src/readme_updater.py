@@ -125,8 +125,8 @@ def build_readme(config: Config, publish_url: str | None = None,
             elif publish_url.startswith(GITHUB_RAW_BASE):
                 # Both raw.githubusercontent.com/<owner>/<repo>/<ref>/<dir>
                 # and .../refs/heads/<branch>/<dir> are accepted.
-                parts = publish_url[len(GITHUB_RAW_BASE):].split("/")
-                if len(parts) >= 4:
+                parts = publish_url[len(GITHUB_RAW_BASE):].rstrip("/").split("/")
+                if len(parts) >= 3:
                     owner, repo = parts[0], parts[1]
                     if parts[2] == "refs" and parts[3] == "heads":
                         branch = parts[4] if len(parts) > 4 else "main"

@@ -112,6 +112,13 @@ def test_publish_url_drives_every_artifact_link(tmp_path, monkeypatch):
     short_text = build_readme(config, publish_url=short)
     assert "https://github.com/example/repo/tree/dev/artifacts" in short_text
 
+    # A branch-root prefix (with or without trailing slash) keeps the branch.
+    for root_url in ("https://raw.githubusercontent.com/example/repo/dev",
+                     "https://raw.githubusercontent.com/example/repo/dev/"):
+        root_text = build_readme(config, publish_url=root_url)
+        assert "https://github.com/example/repo/tree/dev" in root_text
+        assert "https://github.com/example/repo/tree/main" not in root_text
+
 
 def test_non_github_publish_url_has_no_guessed_mirror(tmp_path, monkeypatch):
     """Mirror links must not be fabricated for a non-GitHub publication host."""
