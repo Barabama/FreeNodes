@@ -107,6 +107,11 @@ def test_publish_url_drives_every_artifact_link(tmp_path, monkeypatch):
     )
     assert "https://github.com/example/repo/tree/dev/artifacts" in text
 
+    # A raw URL without the /refs/heads/ segment must derive the same tree link.
+    short = DEV_PUBLISH.replace("/refs/heads", "")
+    short_text = build_readme(config, publish_url=short)
+    assert "https://github.com/example/repo/tree/dev/artifacts" in short_text
+
 
 def test_non_github_publish_url_has_no_guessed_mirror(tmp_path, monkeypatch):
     """Mirror links must not be fabricated for a non-GitHub publication host."""

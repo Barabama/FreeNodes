@@ -123,11 +123,16 @@ def build_readme(config: Config, publish_url: str | None = None,
             if publish_url.startswith("https://github.com/"):
                 browse_url = publish_url.rstrip("/")
             elif publish_url.startswith(GITHUB_RAW_BASE):
-                # raw.githubusercontent.com/<owner>/<repo>/refs/heads/<branch>/<dir>
+                # Both raw.githubusercontent.com/<owner>/<repo>/<ref>/<dir>
+                # and .../refs/heads/<branch>/<dir> are accepted.
                 parts = publish_url[len(GITHUB_RAW_BASE):].split("/")
-                if len(parts) >= 6 and parts[2] == "refs" and parts[3] == "heads":
-                    owner, repo, branch = parts[0], parts[1], parts[4]
-                    directory = "/".join(parts[5:])
+                if len(parts) >= 4:
+                    owner, repo = parts[0], parts[1]
+                    if parts[2] == "refs" and parts[3] == "heads":
+                        branch = parts[4] if len(parts) > 4 else "main"
+                        directory = "/".join(parts[5:])
+                    else:
+                        branch, directory = parts[2], "/".join(parts[3:])
                     suffix = f"/tree/{branch}" + (f"/{directory}" if directory else "")
                     browse_url = f"https://github.com/{owner}/{repo}{suffix}"
             else:
