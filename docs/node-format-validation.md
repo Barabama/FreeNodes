@@ -107,7 +107,9 @@ proxy-providers:
 
 随后由 `proxy-groups[].use` 引用 provider 名称。provider 源文件应是单一 YAML 文档，优先使用 `proxies:` 列表；不要把完整 sing-box JSON、多个 YAML 文档、普通 URI 和 `proxies:` 配置混在同一个源文件中。
 
-`path` 必须根据 Mihomo 实际启动目录/`HomeDir` 解析。当前项目延续“从仓库根目录启动 Mihomo”的路径约定：`provider.yaml` 位于 `nodes/`，provider 源文件位于 `nodes/`，配置中使用 `./nodes/<site>.yaml`。如果把 `provider.yaml` 复制到其他目录，需要同步调整路径。
+`path` 必须根据 Mihomo 实际发布目录/`HomeDir` 解析。本地运行（默认）延续“从仓库根目录启动 Mihomo”的路径约定：`provider.yaml` 位于 `nodes/`，provider 源文件位于 `nodes/`，配置中使用 `./nodes/<site>.yaml`。如果把 `provider.yaml` 复制到其他目录，需要同步调整路径。
+
+发布订阅时需要显式传入产物目录的 URL 前缀（`python main.py --publish-url "https://raw.githubusercontent.com/OWNER/REPO/refs/heads/main/nodes"`），生成的 provider 才改为 `type: http` + `url`（前缀拼上各站点文件名）+ `interval: 3600`，并省略本地 `path`。GitHub Actions 发布工作流按实际仓库与检出的 `main` 分支传入该前缀；本地或 fork 的默认运行不会去读取上游节点文件。客户端必须能直接访问该 URL 前缀；镜像只能加速主配置，不能镜像 provider 的后续请求，无法直连的用户请使用自包含的 `merged.yaml`。
 
 ## 5. Xray、sing-box 与订阅格式的边界
 

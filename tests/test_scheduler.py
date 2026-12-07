@@ -55,6 +55,12 @@ class TestResolveSites:
         sites = scheduler._resolve_sites("SITE-A")
         assert sites == []
 
+    def test_publish_url_is_runtime_only(self, scheduler):
+        """Publication mode must not be persisted into config.output."""
+        scheduler = Scheduler(scheduler.config, publish_url="https://example.com/nodes")
+        assert scheduler.publish_url == "https://example.com/nodes"
+        assert "publish_url" not in scheduler.config.output
+
 
 # ═══════════════════════════════════════════════════════════════
 # _print_summary

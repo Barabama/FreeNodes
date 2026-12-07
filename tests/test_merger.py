@@ -385,9 +385,8 @@ class TestStaleArtifacts:
     def test_stale_site_is_not_a_provider(self, tmp_path):
         nodes, dates = self._write_sites(tmp_path)
         Merger(nodes_dir=str(nodes), site_up_dates=dates, max_node_age_days=14).run()
-        provider_text = (nodes / "provider.yaml").read_text(encoding="utf-8")
-        assert "fresh" in provider_text
-        assert "old" not in provider_text
+        doc = yaml.safe_load((nodes / "provider.yaml").read_text(encoding="utf-8"))
+        assert set(doc["proxy-providers"]) == {"fresh"}
 
     def test_zero_max_age_disables_filtering(self, tmp_path):
         nodes, dates = self._write_sites(tmp_path)
@@ -410,3 +409,97 @@ class TestStaleArtifacts:
         ).run()
         txt = (nodes / "merged.txt").read_text(encoding="utf-8")
         assert "OLD" in txt
+
+
+class TestProviderModes:
+    """Local runs reference local files; only explicit publication uses HTTP."""
+
+    @staticmethod
+    def _sites(tmp_path):
+        nodes = tmp_path / "nodes"
+        nodes.mkdir()
+        for name in ("alpha", "beta"):
+            (nodes / f"{name}.yaml").write_text("proxies: []\n", encoding="utf-8")
+        # Aggregate artifacts must never be referenced as site providers.
+        for name in ("merged", "provider"):
+            (nodes / f"{name}.yaml").write_text("proxies: []\n", encoding="utf-8")
+        return nodes
+
+    def test_default_provider_uses_local_files(self, tmp_path):
+        nodes = self._sites(tmp_path)
+
+        result = Merger(nodes_dir=str(nodes)).run()
+        doc = yaml.safe_load((nodes / "provider.yaml").read_text(encoding="utf-8"))
+        providers = doc["proxy-providers"]
+
+        assert set(providers) == {"alpha", "beta"}
+        for name in ("alpha", "beta"):
+            provider = providers[name]
+            assert provider["type"] == "file"
+            assert provider["path"] == f"./nodes/{name}.yaml"
+            assert "url" not in provider
+            assert provider["health-check"]["enable"] is True
+        assert result.provider_rebuilt is True
+
+    def test_http_providers_use_explicit_publish_url(self, tmp_path):
+        nodes = self._sites(tmp_path)
+        prefix = "https://raw.githubusercontent.com/fork/mirror/refs/heads/main/nodes"
+
+        Merger(nodes_dir=str(nodes), publish_url=prefix).run()
+        doc = yaml.safe_load((nodes / "provider.yaml").read_text(encoding="utf-8"))
+        providers = doc["proxy-providers"]
+
+        assert set(providers) == {"alpha", "beta"}
+        for name in ("alpha", "beta"):
+            provider = providers[name]
+            assert provider["type"] == "http"
+            assert provider["url"] == f"{prefix}/{name}.yaml"
+            assert "fork/mirror" in provider["url"]
+            assert provider["interval"] == 3600
+            assert "path" not in provider
+            assert provider["health-check"]["enable"] is True
+
+    def test_trailing_slash_in_publish_url_is_normalized(self, tmp_path):
+        nodes = self._sites(tmp_path)
+
+        Merger(nodes_dir=str(nodes), publish_url="https://example.com/nodes/").run()
+        doc = yaml.safe_load((nodes / "provider.yaml").read_text(encoding="utf-8"))
+        assert doc["proxy-providers"]["alpha"]["url"] == (
+            "https://example.com/nodes/alpha.yaml"
+        )
+
+    def test_stale_site_not_in_http_providers(self, tmp_path):
+        from datetime import date, timedelta
+
+        nodes = tmp_path / "nodes"
+        nodes.mkdir()
+        for name in ("fresh", "old"):
+            (nodes / f"{name}.yaml").write_text("proxies: []\n", encoding="utf-8")
+        dates = {
+            "fresh": date.today().isoformat(),
+            "old": (date.today() - timedelta(days=30)).isoformat(),
+        }
+        Merger(nodes_dir=str(nodes), site_up_dates=dates, max_node_age_days=14,
+               publish_url="https://example.com/nodes").run()
+        doc = yaml.safe_load((nodes / "provider.yaml").read_text(encoding="utf-8"))
+        assert set(doc["proxy-providers"]) == {"fresh"}
+
+    def test_unavailable_probe_does_not_mark_kept_provider_as_rebuilt(
+        self, tmp_path, monkeypatch
+    ):
+        """A retained local-style provider.yaml stays local on HTTP runs."""
+        from src.node_probe import ProbeReport, ProbeSettings
+
+        nodes = self._sites(tmp_path)
+        old = "proxy-providers: {}\n"
+        (nodes / "provider.yaml").write_text(old, encoding="utf-8")
+
+        async def fake_probe(items, settings):
+            return ProbeReport(backend="mihomo", unavailable="binary missing")
+
+        monkeypatch.setattr("src.merger.probe", fake_probe)
+        result = Merger(nodes_dir=str(nodes), probe_settings=ProbeSettings(),
+                        publish_url="https://example.com/nodes").run()
+
+        assert result.provider_rebuilt is False
+        assert (nodes / "provider.yaml").read_text(encoding="utf-8") == old

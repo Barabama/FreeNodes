@@ -24,6 +24,7 @@ from src.clash_uri import uri_to_proxy
 from src.node_fingerprint import proxy_fingerprint, txt_endpoint, txt_fingerprint, unique_by, uri_scheme
 from src.node_probe import ProbeItem, ProbeReport, ProbeSettings, probe
 from src.node_validator import force_string_proxy_fields, make_safe_dumper, validate_proxy, valid_txt_lines
+from src.utils import published_url
 
 # Windows console uses GBK which can't encode flag emoji in region names.
 # Force UTF-8 output with replacement chars instead of crashing.
@@ -47,6 +48,7 @@ class MergeResult:
     probe_dead: int = 0
     probe_unprobed: int = 0
     probe_unavailable: str = ""
+    provider_rebuilt: bool = False  # False when a stale artifact was kept as-is
 
 
 REGION_KEYWORDS: dict[str, list[str]] = {
@@ -73,11 +75,14 @@ class Merger:
 
     def __init__(self, nodes_dir: str = "nodes", probe_settings: ProbeSettings | None = None,
                  site_up_dates: dict[str, str] | None = None,
-                 max_node_age_days: int = 0):
+                 max_node_age_days: int = 0, publish_url: str | None = None):
         self.nodes_dir = Path(nodes_dir)
         self.probe_settings = probe_settings
         self.site_up_dates = site_up_dates or {}
         self.max_node_age_days = max_node_age_days
+        # None → local file providers; URL prefix → HTTP providers pointing
+        # at that exact publication directory (never hard-coded to upstream).
+        self.publish_url = publish_url.rstrip("/") if publish_url else None
         self._stale_reported: set[str] = set()
 
     def _is_stale(self, filename: str) -> bool:
@@ -126,6 +131,9 @@ class Merger:
                 result.merged_txt = str(self.nodes_dir / "merged.txt")
                 result.merged_yaml = str(self.nodes_dir / "merged.yaml")
                 result.provider_yaml = str(self.nodes_dir / "provider.yaml")
+                # The kept file may be an old local-style config even though
+                # this run asked for HTTP publication — do not advertise it.
+                result.provider_rebuilt = False
                 self._print_summary(result)
                 return result
             txt_lines, yaml_proxies = self._filter_nodes(txt_lines, yaml_proxies, report, result)
@@ -133,6 +141,7 @@ class Merger:
         result.merged_txt = self._write_txt(txt_lines, result)
         result.merged_yaml = self._write_yaml(yaml_proxies, result)
         result.provider_yaml = self._build_provider(result)
+        result.provider_rebuilt = bool(result.provider_yaml)
         self._print_summary(result)
         return result
 
@@ -338,15 +347,27 @@ class Merger:
         providers: dict[str, dict] = {}
         for f in yaml_files:
             name = f.stem
-            providers[name] = {
-                "type": "file",
-                "path": f"./nodes/{f.name}",
+            provider: dict = {
                 "health-check": {
                     "enable": True,
                     "url": "http://www.gstatic.com/generate_204",
                     "interval": 300,
                 },
             }
+            if self.publish_url:
+                provider.update({
+                    "type": "http",
+                    "url": published_url(self.publish_url, f.name),
+                    "interval": 3600,
+                })
+            else:
+                # Local crawls must reference the files just written, not a
+                # hard-coded upstream repository (which may be stale or 404).
+                provider.update({
+                    "type": "file",
+                    "path": f"./nodes/{f.name}",
+                })
+            providers[name] = provider
 
         # Collect all proxy names for grouping
         all_names: list[str] = []

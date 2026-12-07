@@ -5,6 +5,7 @@ Usage:
     python main.py                     # run all sites
     python main.py clashmeta           # run single site
     python main.py --max-delay 5000     # override probe latency threshold
+    python main.py --publish-url URL    # generate HTTP proxy providers for published nodes/
     python main.py --help              # show usage
 """
 import argparse
@@ -13,8 +14,9 @@ import logging
 import sys
 from dotenv import load_dotenv
 
-from src.config import load_config, save_config
+from src.config import Config, load_config, save_config
 from src.scheduler import Scheduler
+from src.utils import repo_from_publish_url
 
 # Windows console (GBK) can't encode flag emojis in summary output.
 # Force UTF-8 with replacement chars so prints don't crash.
@@ -47,12 +49,36 @@ def parse_args() -> argparse.Namespace:
         metavar="MS",
         help="Override probe.max_delay_ms for this run (e.g. 3000)",
     )
+    parser.add_argument(
+        "--publish-url",
+        default=None,
+        metavar="URL",
+        help="Base URL of the published nodes/ directory, e.g. "
+             "https://raw.githubusercontent.com/OWNER/REPO/refs/heads/main/nodes. "
+             "When set, provider.yaml uses HTTP providers pointing there; "
+             "otherwise it keeps local file providers.",
+    )
     return parser.parse_args()
 
 
 async def main():
     args = parse_args()
     config = load_config()
+
+    # Publication mode is runtime-only: never write it to config.yaml, so a
+    # later local run without --publish-url keeps local file providers.
+    publish_url = args.publish_url
+    if publish_url:
+        if not publish_url.startswith(("https://", "http://")):
+            raise SystemExit("--publish-url must be an http(s) URL")
+    runtime_output = dict(config.output)
+    repo = repo_from_publish_url(publish_url)
+    if repo:
+        runtime_output["repo"] = repo
+    scheduler_config = Config(
+        sites=config.sites, crawl=config.crawl, output=runtime_output,
+        llm=config.llm, probe=config.probe, merge=config.merge,
+    )
 
     # Persist probe tuning even for single-site runs (merger is skipped there,
     # but settings must survive save_config below).
@@ -61,7 +87,7 @@ async def main():
             raise SystemExit("--max-delay must be >= 0")
         config.probe.max_delay_ms = args.max_delay
 
-    scheduler = Scheduler(config)
+    scheduler = Scheduler(scheduler_config, publish_url=publish_url)
     results = await scheduler.run(target=args.target)
 
     # Persist up_date + self-healed patterns

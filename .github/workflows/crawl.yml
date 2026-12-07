@@ -30,7 +30,9 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
           KILOCODE_API_KEY: ${{ secrets.KILOCODE_API_KEY }}
-        run: python main.py
+        # Publish to the checked-out main branch of this repo (not the trigger ref).
+        run: |
+          python main.py --publish-url "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/refs/heads/main/nodes"
 
       # Validation is report-only: legacy node files are not cleaned or deleted.
       - name: Validate node artifacts

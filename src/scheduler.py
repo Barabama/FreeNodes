@@ -22,8 +22,9 @@ class Scheduler:
         results = await scheduler.run("nodefree")  # single site
     """
 
-    def __init__(self, config: Config):
+    def __init__(self, config: Config, publish_url: str | None = None):
         self.config = config
+        self.publish_url = publish_url
         self.llm = LLMRouter(config)
 
     async def run(self, target: str | None = None) -> list[SiteResult]:
@@ -73,6 +74,7 @@ class Scheduler:
                 probe_settings=probe_settings,
                 site_up_dates={s.name: s.up_date for s in self.config.sites},
                 max_node_age_days=self.config.merge.max_node_age_days,
+                publish_url=self.publish_url,
             )
             merge_result = await merger.run_async()
             print(f"\n  merge: {merge_result.total_nodes} total nodes across "
@@ -82,7 +84,12 @@ class Scheduler:
                   f"{merge_result.provider_yaml or '(skip)'}")
 
             # Update README with latest dates
-            write_readme(self.config, path=self.config.output.get("readme", "README.md"))
+            write_readme(
+                self.config,
+                path=self.config.output.get("readme", "README.md"),
+                publish_url=self.publish_url,
+                merge_result=merge_result,
+            )
 
         return final
 
