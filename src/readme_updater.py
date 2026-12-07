@@ -3,7 +3,7 @@ from datetime import datetime
 from pathlib import Path
 
 from src.config import Config
-from src.utils import BRANCH, GITHUB_PROXY, github_raw_url
+from src.utils import BRANCH, GITHUB_BASE, GITHUB_PROXY, github_raw_url
 
 
 def build_readme(config: Config) -> str:
@@ -63,11 +63,17 @@ def build_readme(config: Config) -> str:
     merged_mirror = []
     for fname in ("merged.txt", "merged.yaml", "provider.yaml"):
         fpath = Path(f"nodes/{fname}")
-        if fpath.exists():
-            raw = github_raw_url(fname)
-            mirror = f"{GITHUB_PROXY}/{BRANCH}/nodes/{fname}"
-            merged_links.append(f"[{fname}]({raw})")
-            merged_mirror.append(f"[镜像]({mirror})")
+        if not fpath.exists():
+            continue
+        raw = github_raw_url(fname)
+        merged_links.append(f"[{fname}]({raw})")
+        # provider.yaml fetches site YAMLs from GitHub Raw itself; a mirror of
+        # the outer config cannot mirror those sub-requests, so don't advertise
+        # a mirror entry for it.
+        if fname != "provider.yaml":
+            merged_mirror.append(
+                f"[镜像]({GITHUB_PROXY}/{BRANCH}/nodes/{fname})"
+            )
     if merged_links:
         lines.append(
             f"| [merged](https://github.com/Barabama/FreeNodes/tree/{BRANCH}) "
@@ -92,7 +98,8 @@ def build_readme(config: Config) -> str:
         "UDP 类协议（Hysteria2、TUIC 等）无法用 TCP 判定，一律保留。"
         "如需真实可用性，可将 `probe.backend` 改为 `mihomo`。",
         "",
-        "`provider.yaml` 引用的是各站点原始文件：已排除过期站点，但不做节点级去重与连通性筛选。",
+        "`provider.yaml` 引用的是各站点原始文件：已排除过期站点，但不做节点级去重与连通性筛选。"
+        "客户端需能直接访问 GitHub Raw 以下载这些站点文件；无法直连的用户请改用 `merged.yaml` 订阅。",
         "",
         "---",
         "",
