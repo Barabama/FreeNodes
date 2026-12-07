@@ -119,6 +119,12 @@ def test_publish_url_drives_every_artifact_link(tmp_path, monkeypatch):
         assert "https://github.com/example/repo/tree/dev" in root_text
         assert "https://github.com/example/repo/tree/main" not in root_text
 
+    # A literal "refs" branch (no /heads segment) must not raise IndexError.
+    for refs_url in ("https://raw.githubusercontent.com/example/repo/refs",
+                     "https://raw.githubusercontent.com/example/repo/refs/"):
+        refs_text = build_readme(config, publish_url=refs_url)
+        assert "https://github.com/example/repo/tree/refs" in refs_text
+
 
 def test_non_github_publish_url_has_no_guessed_mirror(tmp_path, monkeypatch):
     """Mirror links must not be fabricated for a non-GitHub publication host."""
