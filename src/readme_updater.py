@@ -3,11 +3,7 @@ from datetime import datetime
 from pathlib import Path
 
 from src.config import Config
-
-
-GITHUB_BASE = "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads"
-GITHUB_PROXY = "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads"
-BRANCH = "main"
+from src.utils import BRANCH, GITHUB_PROXY, github_raw_url
 
 
 def build_readme(config: Config) -> str:
@@ -44,12 +40,12 @@ def build_readme(config: Config) -> str:
         mirror_links = []
 
         if txt_path.exists():
-            raw = f"{GITHUB_BASE}/{BRANCH}/nodes/{name}.txt"
+            raw = github_raw_url(f"{name}.txt")
             mirror = f"{GITHUB_PROXY}/{BRANCH}/nodes/{name}.txt"
             links.append(f"[{name}.txt]({raw})")
             mirror_links.append(f"[镜像]({mirror})")
         if yaml_path.exists():
-            raw = f"{GITHUB_BASE}/{BRANCH}/nodes/{name}.yaml"
+            raw = github_raw_url(f"{name}.yaml")
             mirror = f"{GITHUB_PROXY}/{BRANCH}/nodes/{name}.yaml"
             links.append(f"[{name}.yaml]({raw})")
             mirror_links.append(f"[镜像]({mirror})")
@@ -68,7 +64,7 @@ def build_readme(config: Config) -> str:
     for fname in ("merged.txt", "merged.yaml", "provider.yaml"):
         fpath = Path(f"nodes/{fname}")
         if fpath.exists():
-            raw = f"{GITHUB_BASE}/{BRANCH}/nodes/{fname}"
+            raw = github_raw_url(fname)
             mirror = f"{GITHUB_PROXY}/{BRANCH}/nodes/{fname}"
             merged_links.append(f"[{fname}]({raw})")
             merged_mirror.append(f"[镜像]({mirror})")

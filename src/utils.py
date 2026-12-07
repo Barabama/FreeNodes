@@ -1,5 +1,15 @@
-"""Shared utilities for content detection across modules."""
+"""Shared utilities for content detection and artifact URLs."""
 import re
+
+
+GITHUB_BASE = "https://raw.githubusercontent.com/Barabama/FreeNodes/refs/heads"
+GITHUB_PROXY = "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNodes/refs/heads"
+BRANCH = "main"
+
+
+def github_raw_url(filename: str, branch: str = BRANCH) -> str:
+    """Return the GitHub Raw URL for a published artifact under nodes/."""
+    return f"{GITHUB_BASE}/{branch}/nodes/{filename}"
 
 
 def has_subscription_content(text: str, html: str) -> bool:

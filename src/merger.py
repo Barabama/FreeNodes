@@ -24,6 +24,7 @@ from src.clash_uri import uri_to_proxy
 from src.node_fingerprint import proxy_fingerprint, txt_endpoint, txt_fingerprint, unique_by, uri_scheme
 from src.node_probe import ProbeItem, ProbeReport, ProbeSettings, probe
 from src.node_validator import force_string_proxy_fields, make_safe_dumper, validate_proxy, valid_txt_lines
+from src.utils import github_raw_url
 
 # Windows console uses GBK which can't encode flag emoji in region names.
 # Force UTF-8 output with replacement chars instead of crashing.
@@ -339,8 +340,9 @@ class Merger:
         for f in yaml_files:
             name = f.stem
             providers[name] = {
-                "type": "file",
-                "path": f"./nodes/{f.name}",
+                "type": "http",
+                "url": github_raw_url(f.name),
+                "interval": 3600,
                 "health-check": {
                     "enable": True,
                     "url": "http://www.gstatic.com/generate_204",

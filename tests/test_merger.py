@@ -385,9 +385,8 @@ class TestStaleArtifacts:
     def test_stale_site_is_not_a_provider(self, tmp_path):
         nodes, dates = self._write_sites(tmp_path)
         Merger(nodes_dir=str(nodes), site_up_dates=dates, max_node_age_days=14).run()
-        provider_text = (nodes / "provider.yaml").read_text(encoding="utf-8")
-        assert "fresh" in provider_text
-        assert "old" not in provider_text
+        doc = yaml.safe_load((nodes / "provider.yaml").read_text(encoding="utf-8"))
+        assert set(doc["proxy-providers"]) == {"fresh"}
 
     def test_zero_max_age_disables_filtering(self, tmp_path):
         nodes, dates = self._write_sites(tmp_path)
@@ -410,3 +409,47 @@ class TestStaleArtifacts:
         ).run()
         txt = (nodes / "merged.txt").read_text(encoding="utf-8")
         assert "OLD" in txt
+
+
+class TestHttpProviders:
+    """provider.yaml must be importable as a remote Clash/Mihomo subscription."""
+
+    def test_providers_use_http_urls_not_local_paths(self, tmp_path):
+        nodes = tmp_path / "nodes"
+        nodes.mkdir()
+        for name in ("alpha", "beta"):
+            (nodes / f"{name}.yaml").write_text("proxies: []\n", encoding="utf-8")
+        # Aggregate artifacts must never be referenced as site providers.
+        for name in ("merged", "provider"):
+            (nodes / f"{name}.yaml").write_text("proxies: []\n", encoding="utf-8")
+
+        Merger(nodes_dir=str(nodes)).run()
+        doc = yaml.safe_load((nodes / "provider.yaml").read_text(encoding="utf-8"))
+        providers = doc["proxy-providers"]
+
+        assert set(providers) == {"alpha", "beta"}
+        for name in ("alpha", "beta"):
+            provider = providers[name]
+            assert provider["type"] == "http"
+            assert provider["url"] == (
+                f"https://raw.githubusercontent.com/Barabama/FreeNodes/"
+                f"refs/heads/main/nodes/{name}.yaml"
+            )
+            assert provider["interval"] == 3600
+            assert "path" not in provider
+            assert provider["health-check"]["enable"] is True
+
+    def test_stale_site_not_in_http_providers(self, tmp_path):
+        from datetime import date, timedelta
+
+        nodes = tmp_path / "nodes"
+        nodes.mkdir()
+        for name in ("fresh", "old"):
+            (nodes / f"{name}.yaml").write_text("proxies: []\n", encoding="utf-8")
+        dates = {
+            "fresh": date.today().isoformat(),
+            "old": (date.today() - timedelta(days=30)).isoformat(),
+        }
+        Merger(nodes_dir=str(nodes), site_up_dates=dates, max_node_age_days=14).run()
+        doc = yaml.safe_load((nodes / "provider.yaml").read_text(encoding="utf-8"))
+        assert set(doc["proxy-providers"]) == {"fresh"}
