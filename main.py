@@ -14,7 +14,7 @@ import logging
 import sys
 from dotenv import load_dotenv
 
-from src.config import load_config, save_config
+from src.config import Config, load_config, save_config
 from src.scheduler import Scheduler
 from src.utils import repo_from_publish_url
 
@@ -65,15 +65,20 @@ async def main():
     args = parse_args()
     config = load_config()
 
-    # Publication mode is explicit: local runs keep local file providers.
-    if args.publish_url:
-        if not args.publish_url.startswith(("https://", "http://")):
+    # Publication mode is runtime-only: never write it to config.yaml, so a
+    # later local run without --publish-url keeps local file providers.
+    publish_url = args.publish_url
+    if publish_url:
+        if not publish_url.startswith(("https://", "http://")):
             raise SystemExit("--publish-url must be an http(s) URL")
-        config.output["publish_url"] = args.publish_url
-        # Mirror links must follow the published repo, not upstream.
-        repo = repo_from_publish_url(args.publish_url)
-        if repo:
-            config.output["repo"] = repo
+    runtime_output = dict(config.output)
+    repo = repo_from_publish_url(publish_url)
+    if repo:
+        runtime_output["repo"] = repo
+    scheduler_config = Config(
+        sites=config.sites, crawl=config.crawl, output=runtime_output,
+        llm=config.llm, probe=config.probe, merge=config.merge,
+    )
 
     # Persist probe tuning even for single-site runs (merger is skipped there,
     # but settings must survive save_config below).
@@ -82,7 +87,7 @@ async def main():
             raise SystemExit("--max-delay must be >= 0")
         config.probe.max_delay_ms = args.max_delay
 
-    scheduler = Scheduler(config)
+    scheduler = Scheduler(scheduler_config, publish_url=publish_url)
     results = await scheduler.run(target=args.target)
 
     # Persist up_date + self-healed patterns
