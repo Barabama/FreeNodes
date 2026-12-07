@@ -7,9 +7,34 @@ GITHUB_PROXY = "https://gh-proxy.com/raw.githubusercontent.com/Barabama/FreeNode
 BRANCH = "main"
 
 
-def github_raw_url(filename: str, branch: str = BRANCH) -> str:
+def published_url(publish_url: str, filename: str) -> str:
+    """Return the URL of *filename* under a publication URL prefix.
+
+    The prefix points to the directory that holds the published artifacts,
+    e.g. ``https://raw.githubusercontent.com/<owner>/<repo>/refs/heads/main/nodes``.
+    It must be supplied explicitly by the caller; local crawls have none.
+    """
+    return f"{publish_url.rstrip('/')}/{filename}"
+
+
+def repo_from_publish_url(publish_url: str | None) -> str | None:
+    """Extract ``owner/repo`` from a GitHub Raw publication URL, if present."""
+    if not publish_url:
+        return None
+    parts = publish_url.split("/")
+    if len(parts) >= 6 and parts[2].endswith("githubusercontent.com"):
+        return f"{parts[3]}/{parts[4]}"
+    return None
+
+
+def github_raw_url(filename: str, branch: str = BRANCH, repo: str = "Barabama/FreeNodes") -> str:
     """Return the GitHub Raw URL for a published artifact under nodes/."""
-    return f"{GITHUB_BASE}/{branch}/nodes/{filename}"
+    return f"https://raw.githubusercontent.com/{repo}/refs/heads/{branch}/nodes/{filename}"
+
+
+def github_proxy_url(filename: str, branch: str = BRANCH, repo: str = "Barabama/FreeNodes") -> str:
+    """Return the gh-proxy mirror URL for a published artifact under nodes/."""
+    return f"https://gh-proxy.com/raw.githubusercontent.com/{repo}/refs/heads/{branch}/nodes/{filename}"
 
 
 def has_subscription_content(text: str, html: str) -> bool:

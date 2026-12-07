@@ -2,13 +2,43 @@
 from datetime import datetime
 from pathlib import Path
 
+import yaml
+
 from src.config import Config
-from src.utils import BRANCH, GITHUB_BASE, GITHUB_PROXY, github_raw_url
+from src.merger import MergeResult
+from src.utils import BRANCH, GITHUB_BASE, GITHUB_PROXY, github_proxy_url, github_raw_url
 
 
-def build_readme(config: Config) -> str:
+def _provider_is_http(nodes_dir: Path, publish_url: str | None, merge_result: MergeResult | None) -> bool:
+    """Whether provider.yaml is a freshly built HTTP config for *publish_url*.
+
+    An old local-style file can survive a run whose probe was unavailable, so
+    file existence alone must not turn it into a advertised subscription.
+    """
+    if not publish_url or not (nodes_dir / "provider.yaml").exists():
+        return False
+    if merge_result is not None and not merge_result.provider_rebuilt:
+        return False
+    try:
+        doc = yaml.safe_load((nodes_dir / "provider.yaml").read_text(encoding="utf-8"))
+        providers = (doc or {}).get("proxy-providers") or {}
+    except Exception:
+        return False
+    return bool(providers) and all(
+        p.get("type") == "http"
+        and p.get("url", "").startswith(publish_url.rstrip("/") + "/")
+        for p in providers.values() if isinstance(p, dict)
+    ) and len(providers) == sum(isinstance(p, dict) for p in providers.values())
+
+
+def build_readme(config: Config, publish_url: str | None = None,
+                 merge_result: MergeResult | None = None) -> str:
     """Generate README.md with subscription table from config site list."""
     today = datetime.now().strftime("%Y-%m-%d")
+    nodes_dir = Path(config.output.get("dir", "nodes"))
+    repo_for_links = config.output.get("repo") or "Barabama/FreeNodes"
+    # When publishing to another repo, mirror links must point to that repo.
+    publish_branch = BRANCH
 
     lines = [
         "# FreeNodes",
@@ -33,20 +63,20 @@ def build_readme(config: Config) -> str:
         node_count = site.node_count
 
         # Build file links — one row per available file
-        txt_path = Path(f"nodes/{name}.txt")
-        yaml_path = Path(f"nodes/{name}.yaml")
+        txt_path = nodes_dir / f"{name}.txt"
+        yaml_path = nodes_dir / f"{name}.yaml"
 
         links = []
         mirror_links = []
 
         if txt_path.exists():
-            raw = github_raw_url(f"{name}.txt")
-            mirror = f"{GITHUB_PROXY}/{BRANCH}/nodes/{name}.txt"
+            raw = github_raw_url(f"{name}.txt", repo=repo_for_links)
+            mirror = github_proxy_url(f"{name}.txt", repo=repo_for_links)
             links.append(f"[{name}.txt]({raw})")
             mirror_links.append(f"[镜像]({mirror})")
         if yaml_path.exists():
-            raw = github_raw_url(f"{name}.yaml")
-            mirror = f"{GITHUB_PROXY}/{BRANCH}/nodes/{name}.yaml"
+            raw = github_raw_url(f"{name}.yaml", repo=repo_for_links)
+            mirror = github_proxy_url(f"{name}.yaml", repo=repo_for_links)
             links.append(f"[{name}.yaml]({raw})")
             mirror_links.append(f"[镜像]({mirror})")
 
@@ -61,22 +91,26 @@ def build_readme(config: Config) -> str:
     # Merged files row (no blank line before — would break the table)
     merged_links = []
     merged_mirror = []
+    provider_is_http = _provider_is_http(nodes_dir, publish_url, merge_result)
     for fname in ("merged.txt", "merged.yaml", "provider.yaml"):
-        fpath = Path(f"nodes/{fname}")
+        fpath = nodes_dir / fname
         if not fpath.exists():
             continue
-        raw = github_raw_url(fname)
+        # A kept stale local-style provider.yaml is not an HTTP subscription.
+        if fname == "provider.yaml" and not provider_is_http:
+            continue
+        raw = github_raw_url(fname, repo=repo_for_links)
         merged_links.append(f"[{fname}]({raw})")
         # provider.yaml fetches site YAMLs from GitHub Raw itself; a mirror of
         # the outer config cannot mirror those sub-requests, so don't advertise
         # a mirror entry for it.
         if fname != "provider.yaml":
             merged_mirror.append(
-                f"[镜像]({GITHUB_PROXY}/{BRANCH}/nodes/{fname})"
+                f"[镜像]({github_proxy_url(fname, repo=repo_for_links)})"
             )
     if merged_links:
         lines.append(
-            f"| [merged](https://github.com/Barabama/FreeNodes/tree/{BRANCH}) "
+            f"| [merged](https://github.com/{repo_for_links}/tree/{publish_branch}) "
             f"| {'<br>'.join(merged_links)} "
             f"| {'<br>'.join(merged_mirror)} "
             f"| {today} |"
@@ -98,8 +132,9 @@ def build_readme(config: Config) -> str:
         "UDP 类协议（Hysteria2、TUIC 等）无法用 TCP 判定，一律保留。"
         "如需真实可用性，可将 `probe.backend` 改为 `mihomo`。",
         "",
-        "`provider.yaml` 引用的是各站点原始文件：已排除过期站点，但不做节点级去重与连通性筛选。"
-        "客户端需能直接访问 GitHub Raw 以下载这些站点文件；无法直连的用户请改用 `merged.yaml` 订阅。",
+        ("`provider.yaml` 引用的是各站点原始文件：已排除过期站点，但不做节点级去重与连通性筛选。"
+         "客户端需能直接访问 GitHub Raw 以下载这些站点文件；无法直连的用户请改用 `merged.yaml` 订阅。")
+        if provider_is_http else "",
         "",
         "---",
         "",
@@ -111,8 +146,9 @@ def build_readme(config: Config) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_readme(config: Config, path: str = "README.md"):
+def write_readme(config: Config, path: str = "README.md", publish_url: str | None = None,
+                 merge_result: MergeResult | None = None):
     """Generate and write README.md."""
-    content = build_readme(config)
+    content = build_readme(config, publish_url=publish_url, merge_result=merge_result)
     Path(path).write_text(content, encoding="utf-8")
     print(f"  [readme] {path} updated ({len(content)} chars)")

@@ -5,6 +5,7 @@ Usage:
     python main.py                     # run all sites
     python main.py clashmeta           # run single site
     python main.py --max-delay 5000     # override probe latency threshold
+    python main.py --publish-url URL    # generate HTTP proxy providers for published nodes/
     python main.py --help              # show usage
 """
 import argparse
@@ -15,6 +16,7 @@ from dotenv import load_dotenv
 
 from src.config import load_config, save_config
 from src.scheduler import Scheduler
+from src.utils import repo_from_publish_url
 
 # Windows console (GBK) can't encode flag emojis in summary output.
 # Force UTF-8 with replacement chars so prints don't crash.
@@ -47,12 +49,31 @@ def parse_args() -> argparse.Namespace:
         metavar="MS",
         help="Override probe.max_delay_ms for this run (e.g. 3000)",
     )
+    parser.add_argument(
+        "--publish-url",
+        default=None,
+        metavar="URL",
+        help="Base URL of the published nodes/ directory, e.g. "
+             "https://raw.githubusercontent.com/OWNER/REPO/refs/heads/main/nodes. "
+             "When set, provider.yaml uses HTTP providers pointing there; "
+             "otherwise it keeps local file providers.",
+    )
     return parser.parse_args()
 
 
 async def main():
     args = parse_args()
     config = load_config()
+
+    # Publication mode is explicit: local runs keep local file providers.
+    if args.publish_url:
+        if not args.publish_url.startswith(("https://", "http://")):
+            raise SystemExit("--publish-url must be an http(s) URL")
+        config.output["publish_url"] = args.publish_url
+        # Mirror links must follow the published repo, not upstream.
+        repo = repo_from_publish_url(args.publish_url)
+        if repo:
+            config.output["repo"] = repo
 
     # Persist probe tuning even for single-site runs (merger is skipped there,
     # but settings must survive save_config below).
