@@ -119,18 +119,23 @@ def build_readme(config: Config, publish_url: str | None = None,
         # The browse link follows the publication prefix when it comes from a
         # GitHub Raw URL; local runs keep the canonical upstream tree link.
         browse_url = f"https://github.com/{repo_for_links}/tree/{publish_branch}"
-        if publish_url and publish_url.startswith("https://github.com/"):
-            browse_url = publish_url.rstrip("/")
-        elif publish_url and publish_url.startswith(GITHUB_RAW_BASE):
-            # raw.githubusercontent.com/<owner>/<repo>/refs/heads/<branch>/<dir>
-            parts = publish_url[len(GITHUB_RAW_BASE):].split("/")
-            if len(parts) >= 6 and parts[2] == "refs" and parts[3] == "heads":
-                owner, repo, branch = parts[0], parts[1], parts[4]
-                directory = "/".join(parts[5:])
-                suffix = f"/tree/{branch}" + (f"/{directory}" if directory else "")
-                browse_url = f"https://github.com/{owner}/{repo}{suffix}"
+        if publish_url:
+            if publish_url.startswith("https://github.com/"):
+                browse_url = publish_url.rstrip("/")
+            elif publish_url.startswith(GITHUB_RAW_BASE):
+                # raw.githubusercontent.com/<owner>/<repo>/refs/heads/<branch>/<dir>
+                parts = publish_url[len(GITHUB_RAW_BASE):].split("/")
+                if len(parts) >= 6 and parts[2] == "refs" and parts[3] == "heads":
+                    owner, repo, branch = parts[0], parts[1], parts[4]
+                    directory = "/".join(parts[5:])
+                    suffix = f"/tree/{branch}" + (f"/{directory}" if directory else "")
+                    browse_url = f"https://github.com/{owner}/{repo}{suffix}"
+            else:
+                # A custom host has no GitHub tree to browse; don't link upstream.
+                browse_url = None
+        merged_cell = f"[merged]({browse_url})" if browse_url else "merged"
         lines.append(
-            f"| [merged]({browse_url}) "
+            f"| {merged_cell} "
             f"| {'<br>'.join(merged_links)} "
             f"| {'<br>'.join(merged_mirror)} "
             f"| {today} |"

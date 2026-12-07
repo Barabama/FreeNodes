@@ -22,7 +22,7 @@ def _artifacts(nodes, provider: str):
 
 
 def _merged_row(text: str) -> str:
-    return next(line for line in text.splitlines() if line.startswith("| [merged]"))
+    return next(line for line in text.splitlines() if line.startswith("| ") and "merged" in line)
 
 
 def test_local_provider_is_not_advertised_as_subscription(tmp_path, monkeypatch):
@@ -121,3 +121,5 @@ def test_non_github_publish_url_has_no_guessed_mirror(tmp_path, monkeypatch):
     row = _merged_row(text)
     assert "https://cdn.example.com/artifacts/merged.yaml" in row
     assert "gh-proxy" not in row
+    assert "github.com/Barabama/FreeNodes" not in row
+    assert "[merged]" not in row
