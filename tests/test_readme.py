@@ -1,7 +1,8 @@
 """Tests for README generation: subscription links and mirror entries."""
-from src.config import Config, CrawlConfig, LLMConfig
+from src.config import Config, CrawlConfig, LLMConfig, SiteConfig
 from src.merger import MergeResult
-from src.readme_updater import GITHUB_BASE, GITHUB_PROXY, build_readme
+from src.utils import GITHUB_BASE, GITHUB_PROXY
+from src.readme_updater import build_readme
 
 
 PUBLISH = "https://raw.githubusercontent.com/fork/mirror/refs/heads/main/nodes"
@@ -36,7 +37,7 @@ def test_local_provider_is_not_advertised_as_subscription(tmp_path, monkeypatch)
 
     assert f"{GITHUB_BASE}/main/nodes/merged.yaml" in row
     assert "provider.yaml" not in row
-    assert "客户端需能直接访问 GitHub Raw" not in text
+    assert "客户端需能直接访问发布 URL" not in text
 
 
 def test_http_provider_has_no_mirror_entry(tmp_path, monkeypatch):
@@ -57,7 +58,7 @@ def test_http_provider_has_no_mirror_entry(tmp_path, monkeypatch):
     assert "gh-proxy" in row  # merged.yaml keeps a mirror; provider.yaml does not
     assert "/fork/mirror/" in row.split("gh-proxy", 1)[1]
     assert f"{GITHUB_BASE}/main/nodes/provider.yaml" not in row  # fork repo, not upstream
-    assert "客户端需能直接访问 GitHub Raw" in text
+    assert "客户端需能直接访问发布 URL" in text
 
 
 def test_kept_provider_is_not_advertised_despite_publish_url(tmp_path, monkeypatch):
@@ -74,4 +75,49 @@ def test_kept_provider_is_not_advertised_despite_publish_url(tmp_path, monkeypat
     row = _merged_row(text)
 
     assert "provider.yaml" not in row
-    assert "客户端需能直接访问 GitHub Raw" not in text
+    assert "客户端需能直接访问发布 URL" not in text
+
+
+DEV_PUBLISH = "https://raw.githubusercontent.com/example/repo/refs/heads/dev/artifacts"
+
+
+def test_publish_url_drives_every_artifact_link(tmp_path, monkeypatch):
+    """A non-canonical publish prefix must be the only source of README URLs."""
+    monkeypatch.chdir(tmp_path)
+    nodes = tmp_path / "nodes"
+    nodes.mkdir()
+    (nodes / "alpha.txt").write_text("", encoding="utf-8")
+    (nodes / "alpha.yaml").write_text("", encoding="utf-8")
+    _artifacts(nodes, f"proxy-providers:\n  alpha: {{type: http, url: {DEV_PUBLISH}/alpha.yaml}}\n")
+    config = _config(tmp_path)
+    config.sites = [SiteConfig(name="alpha", start_url="https://example.com")]
+
+    text = build_readme(
+        config, publish_url=DEV_PUBLISH, merge_result=MergeResult(provider_rebuilt=True)
+    )
+
+    # Every artifact link uses the exact prefix, including branch and directory.
+    assert "main/nodes" not in text
+    for fname in ("alpha.txt", "alpha.yaml", "merged.txt", "merged.yaml", "provider.yaml"):
+        assert f"{DEV_PUBLISH}/{fname}" in text
+    # Mirrors derive from the full artifact URL, not the canonical upstream path.
+    assert (
+        "https://gh-proxy.com/raw.githubusercontent.com/example/repo/refs/heads/dev/artifacts/merged.yaml"
+        in text
+    )
+    assert "https://github.com/example/repo/tree/dev/artifacts" in text
+
+
+def test_non_github_publish_url_has_no_guessed_mirror(tmp_path, monkeypatch):
+    """Mirror links must not be fabricated for a non-GitHub publication host."""
+    monkeypatch.chdir(tmp_path)
+    nodes = tmp_path / "nodes"
+    nodes.mkdir()
+    _artifacts(nodes, "")
+    config = _config(tmp_path)
+
+    text = build_readme(config, publish_url="https://cdn.example.com/artifacts")
+
+    row = _merged_row(text)
+    assert "https://cdn.example.com/artifacts/merged.yaml" in row
+    assert "gh-proxy" not in row

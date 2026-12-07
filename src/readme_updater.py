@@ -6,7 +6,17 @@ import yaml
 
 from src.config import Config
 from src.merger import MergeResult
-from src.utils import BRANCH, GITHUB_BASE, GITHUB_PROXY, github_proxy_url, github_raw_url
+from src.utils import (
+    BRANCH, GITHUB_RAW_BASE, github_raw_url, mirror_url, published_url,
+)
+
+
+def _artifact_url(publish_url: str | None, filename: str,
+                  nodes_dir: Path, repo: str) -> str:
+    """URL for *filename*; published runs use the caller's prefix verbatim."""
+    if publish_url:
+        return published_url(publish_url, filename)
+    return github_raw_url(filename, repo=repo)
 
 
 def _provider_is_http(nodes_dir: Path, publish_url: str | None, merge_result: MergeResult | None) -> bool:
@@ -37,7 +47,6 @@ def build_readme(config: Config, publish_url: str | None = None,
     today = datetime.now().strftime("%Y-%m-%d")
     nodes_dir = Path(config.output.get("dir", "nodes"))
     repo_for_links = config.output.get("repo") or "Barabama/FreeNodes"
-    # When publishing to another repo, mirror links must point to that repo.
     publish_branch = BRANCH
 
     lines = [
@@ -69,16 +78,14 @@ def build_readme(config: Config, publish_url: str | None = None,
         links = []
         mirror_links = []
 
-        if txt_path.exists():
-            raw = github_raw_url(f"{name}.txt", repo=repo_for_links)
-            mirror = github_proxy_url(f"{name}.txt", repo=repo_for_links)
-            links.append(f"[{name}.txt]({raw})")
-            mirror_links.append(f"[镜像]({mirror})")
-        if yaml_path.exists():
-            raw = github_raw_url(f"{name}.yaml", repo=repo_for_links)
-            mirror = github_proxy_url(f"{name}.yaml", repo=repo_for_links)
-            links.append(f"[{name}.yaml]({raw})")
-            mirror_links.append(f"[镜像]({mirror})")
+        for fname in (f"{name}.txt", f"{name}.yaml"):
+            if not (nodes_dir / fname).exists():
+                continue
+            raw = _artifact_url(publish_url, fname, nodes_dir, repo_for_links)
+            links.append(f"[{fname}]({raw})")
+            mirror = mirror_url(raw)
+            if mirror:
+                mirror_links.append(f"[镜像]({mirror})")
 
         count_str = f" ({node_count} nodes)" if node_count else ""
         lines.append(
@@ -99,18 +106,31 @@ def build_readme(config: Config, publish_url: str | None = None,
         # A kept stale local-style provider.yaml is not an HTTP subscription.
         if fname == "provider.yaml" and not provider_is_http:
             continue
-        raw = github_raw_url(fname, repo=repo_for_links)
+        raw = _artifact_url(publish_url, fname, nodes_dir, repo_for_links)
         merged_links.append(f"[{fname}]({raw})")
         # provider.yaml fetches site YAMLs from GitHub Raw itself; a mirror of
         # the outer config cannot mirror those sub-requests, so don't advertise
         # a mirror entry for it.
         if fname != "provider.yaml":
-            merged_mirror.append(
-                f"[镜像]({github_proxy_url(fname, repo=repo_for_links)})"
-            )
+            mirror = mirror_url(raw)
+            if mirror:
+                merged_mirror.append(f"[镜像]({mirror})")
     if merged_links:
+        # The browse link follows the publication prefix when it comes from a
+        # GitHub Raw URL; local runs keep the canonical upstream tree link.
+        browse_url = f"https://github.com/{repo_for_links}/tree/{publish_branch}"
+        if publish_url and publish_url.startswith("https://github.com/"):
+            browse_url = publish_url.rstrip("/")
+        elif publish_url and publish_url.startswith(GITHUB_RAW_BASE):
+            # raw.githubusercontent.com/<owner>/<repo>/refs/heads/<branch>/<dir>
+            parts = publish_url[len(GITHUB_RAW_BASE):].split("/")
+            if len(parts) >= 6 and parts[2] == "refs" and parts[3] == "heads":
+                owner, repo, branch = parts[0], parts[1], parts[4]
+                directory = "/".join(parts[5:])
+                suffix = f"/tree/{branch}" + (f"/{directory}" if directory else "")
+                browse_url = f"https://github.com/{owner}/{repo}{suffix}"
         lines.append(
-            f"| [merged](https://github.com/{repo_for_links}/tree/{publish_branch}) "
+            f"| [merged]({browse_url}) "
             f"| {'<br>'.join(merged_links)} "
             f"| {'<br>'.join(merged_mirror)} "
             f"| {today} |"
@@ -133,7 +153,7 @@ def build_readme(config: Config, publish_url: str | None = None,
         "如需真实可用性，可将 `probe.backend` 改为 `mihomo`。",
         "",
         ("`provider.yaml` 引用的是各站点原始文件：已排除过期站点，但不做节点级去重与连通性筛选。"
-         "客户端需能直接访问 GitHub Raw 以下载这些站点文件；无法直连的用户请改用 `merged.yaml` 订阅。")
+         "客户端需能直接访问发布 URL 以下载这些站点文件；无法直连的用户请改用 `merged.yaml` 订阅。")
         if provider_is_http else "",
         "",
         "---",
