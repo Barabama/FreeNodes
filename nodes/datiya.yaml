@@ -142,73 +142,6 @@ proxies:
   udp: true
   sni: de004.fjolskylduoryggisverndar.com
   skip-cert-verify: true
-- name: 🇬🇧 英国
-  server: gb002.fjolskylduoryggisverndar.com
-  port: 443
-  type: anytls
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-  udp: true
-  sni: gb002.fjolskylduoryggisverndar.com
-  skip-cert-verify: true
-- name: 🇬🇧 英国2
-  server: gb011.fjolskylduoryggisverndar.com
-  port: 443
-  type: anytls
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-  udp: true
-  sni: gb011.fjolskylduoryggisverndar.com
-  skip-cert-verify: true
-- name: 🇭🇰 香港
-  server: 216.236.51.62
-  port: 1891
-  type: vless
-  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  servername: senflarelink-node-ze0qm5.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: senflarelink-node-ze0qm5.pages.dev
-    v2ray-http-upgrade: false
-  udp: true
-- name: 🇰🇷 韩国
-  server: 211.219.251.27
-  port: 18245
-  type: vless
-  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  servername: senflarelink-node-l0zzug.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: senflarelink-node-l0zzug.pages.dev
-    v2ray-http-upgrade: false
-  udp: true
-- name: 🇯🇵 日本
-  server: 52.197.247.0
-  port: 443
-  type: vless
-  uuid: b789f9f2-4c24-49f5-8c8d-d023b8777f3f
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  servername: senflarelink-node-4ov84o.pages.dev
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /
-    headers:
-      Host: senflarelink-node-4ov84o.pages.dev
-    v2ray-http-upgrade: false
-  udp: true
 - name: 🇹🇼 台湾1
   server: zhilegelian444.bpca2026.top
   port: 443
@@ -217,11 +150,84 @@ proxies:
   sni: zhilegelian444.bpca2026.top
   skip-cert-verify: true
   udp: true
+- name: 🇯🇵 日本
+  server: 45.76.100.165
+  port: 443
+  type: vless
+  uuid: 53427844-5ef5-4030-abbf-ec359c61e81d
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "GUZMbNjLmGwdtMOqcPguwv5ccpd-dHnEcvGFCmxjP1A"
+    short-id: "9dde1fdb"
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
+- name: 🇭🇰 香港
+  server: hkff.fzvip1.com
+  port: 27110
+  type: trojan
+  password: 9ec9f3de-cb43-418e-9377-22e5e404c784
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: 🇭🇰 香港3
+  server: 5641sdds.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 0324fbc29561
+  client-fingerprint: chrome
+  udp: true
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+- name: 🇭🇰 香港1
+  server: 191.223.39.121
+  port: 443
+  type: vless
+  uuid: 523e6fa2-9900-416b-b158-8dd2f5b13cdc
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM"
+    short-id: "c6b71ca78e0b8edf"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇺🇸 美国
+  server: 172.235.51.71
+  port: 443
+  type: vless
+  uuid: 3c17ead6-201a-4fba-8246-6327b911a1be
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "rzeXNEmuocvPVMnmettRsJbHQGjQGaZoH7jNw_3GUD8"
+    short-id: "4bf84b30"
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
+  udp: true
 - name: 🇸🇬 新加坡
   server: 107.149.188.123
   port: 443
   type: vless
-  uuid: 4778eb4d-21e3-4c19-96e5-75c838ca5921
+  uuid: fc1f175c-e90b-436f-8814-f4a742e6fa0e
   tls: true
   tfo: false
   flow: xtls-rprx-vision
@@ -328,26 +334,6 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇯🇵 日本2_2
-  server: 139.162.91.247
-  port: 443
-  type: vless
-  uuid: 8cfdacf8-e781-42f0-9872-8d1d22469de5
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "_gFFckW3h8hFfllawgec9U2PDBeLJeCK_Jgk1S5tgC8"
-    short-id: "536d7739"
-  servername: itunes.apple.com
-  client-fingerprint: chrome
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-    v2ray-http-upgrade: false
-  udp: true
 - name: 🇺🇸 美国3_2
   server: 172.235.32.253
   port: 443
@@ -368,14 +354,6 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇩🇪 德国_2
-  server: de004.fjolskylduoryggisverndar.com
-  port: 443
-  type: anytls
-  password: 01a2471c-8430-7592-81d4-f7ae9bfa2a00
-  udp: true
-  sni: de004.fjolskylduoryggisverndar.com
-  skip-cert-verify: true
 - name: 🇹🇼 台湾1_2
   server: zhilegelian444.bpca2026.top
   port: 443
@@ -404,15 +382,7 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇭🇰 香港_2
-  server: hkff.fzvip1.com
-  port: 27110
-  type: trojan
-  password: 9ec9f3de-cb43-418e-9377-22e5e404c784
-  sni: www.biliimg.com
-  skip-cert-verify: true
-  udp: true
-- name: 🇭🇰 香港3
+- name: 🇭🇰 香港3_2
   server: 5641sdds.df6h451rh.xin
   port: 443
   type: anytls
@@ -421,23 +391,7 @@ proxies:
   udp: true
   sni: images.ctfassets.net
   skip-cert-verify: true
-- name: 🇭🇰 香港1
-  server: 191.223.39.121
-  port: 443
-  type: vless
-  uuid: 523e6fa2-9900-416b-b158-8dd2f5b13cdc
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM"
-    short-id: "c6b71ca78e0b8edf"
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇺🇸 美国
+- name: 🇺🇸 美国_2
   server: 172.235.51.71
   port: 443
   type: vless
@@ -457,21 +411,126 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇸🇬 新加坡_2
-  server: 107.149.188.123
+- name: 🇭🇰 香港_2
+  server: 191.223.39.194
   port: 443
   type: vless
-  uuid: fc1f175c-e90b-436f-8814-f4a742e6fa0e
+  uuid: 9b8257a5-78d3-47af-9aeb-e7c187fead82
   tls: true
   tfo: false
   flow: xtls-rprx-vision
   skip-cert-verify: true
   reality-opts:
-    public-key: "8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g"
-    short-id: "d775f62d2182fd20"
+    public-key: "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM"
+    short-id: "c6b71ca78e0b8edf"
   servername: www.17173.com
   client-fingerprint: chrome
   network: tcp
+  udp: true
+- name: 🇭🇰 香港1_2
+  server: hk01.nube.mirrorspeed.com
+  port: 443
+  type: vless
+  uuid: bc4f0c67-f53b-579f-b555-43fdcc192f00
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "Oq1HPX278bBu6j5AQIcWnz8HH5K1Nb4xievD9pauGzI"
+    short-id: "644b6810b537edec"
+  servername: hk01.nube.mirrorspeed.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇯🇵 日本2_2
+  server: 8.216.8.135
+  port: 5555
+  type: ss
+  cipher: aes-256-gcm
+  password: 123456
+  udp: true
+- name: 🇰🇷 韩国
+  server: 107.149.126.46
+  port: 443
+  type: vless
+  uuid: 46e9a934-6a89-48c2-9832-38cfc70ea8d9
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU"
+    short-id: "bd4d01addd9e9d51"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇲🇾 马来西亚
+  server: 104.233.251.148
+  port: 443
+  type: vless
+  uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4"
+    short-id: "8bf0455972fa9141"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇸🇬 新加坡_2
+  server: 156.245.144.61
+  port: 46977
+  type: vless
+  uuid: 00c97b16-a2a2-4ed8-be63-67ca6a6163d4
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0"
+  servername: www.amazon.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇹🇼 台湾4
+  server: 104.192.82.19
+  port: 443
+  type: vless
+  uuid: c3c288a1-ab2f-4dd5-bd62-a94b21280752
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M"
+    short-id: "664f6c2dcbea3b3d"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇺🇸 美国2
+  server: 172.236.241.130
+  port: 443
+  type: vless
+  uuid: 21117a67-21c2-4e2a-ba8f-bc49e23b0ae8
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "ibi0jOH5SfYhh7ycxdBrqq5oN4ajN3-dNiHKWC2VYWs"
+    short-id: "51ecfe9e"
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
   udp: true
 - name: 🇭🇰 香港2_3
   server: ibsdsf.df6h451rh.xin
@@ -616,7 +675,7 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇭🇰 香港3_2
+- name: 🇭🇰 香港3_3
   server: 5641sdds.df6h451rh.xin
   port: 443
   type: anytls
@@ -625,7 +684,7 @@ proxies:
   udp: true
   sni: images.ctfassets.net
   skip-cert-verify: true
-- name: 🇺🇸 美国_2
+- name: 🇺🇸 美国_3
   server: 172.235.51.71
   port: 443
   type: vless
@@ -645,108 +704,7 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇭🇰 香港_3
-  server: 191.223.39.194
-  port: 443
-  type: vless
-  uuid: 9b8257a5-78d3-47af-9aeb-e7c187fead82
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM"
-    short-id: "c6b71ca78e0b8edf"
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇭🇰 香港1_2
-  server: hk01.nube.mirrorspeed.com
-  port: 443
-  type: vless
-  uuid: bc4f0c67-f53b-579f-b555-43fdcc192f00
-  tls: true
-  tfo: false
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "Oq1HPX278bBu6j5AQIcWnz8HH5K1Nb4xievD9pauGzI"
-    short-id: "644b6810b537edec"
-  servername: hk01.nube.mirrorspeed.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇯🇵 日本2_3
-  server: 8.216.8.135
-  port: 5555
-  type: ss
-  cipher: aes-256-gcm
-  password: 123456
-  udp: true
-- name: 🇰🇷 韩国_2
-  server: 107.149.126.46
-  port: 443
-  type: vless
-  uuid: 46e9a934-6a89-48c2-9832-38cfc70ea8d9
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU"
-    short-id: "bd4d01addd9e9d51"
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇲🇾 马来西亚
-  server: 104.233.251.148
-  port: 443
-  type: vless
-  uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "v9ps4FHYtHJtJTYOdiNHhtUvllNkLVLKOnGidDvvlh4"
-    short-id: "8bf0455972fa9141"
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇸🇬 新加坡_3
-  server: 156.245.144.61
-  port: 46977
-  type: vless
-  uuid: 00c97b16-a2a2-4ed8-be63-67ca6a6163d4
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "RWTIBtxJhuppZnWJWtQqYNlAIwHGPJt5m52lLdMLBB0"
-  servername: www.amazon.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇹🇼 台湾4
-  server: 104.192.82.19
-  port: 443
-  type: vless
-  uuid: c3c288a1-ab2f-4dd5-bd62-a94b21280752
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M"
-    short-id: "664f6c2dcbea3b3d"
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇺🇸 美国2
+- name: 🇺🇸 美国2_2
   server: 172.236.241.130
   port: 443
   type: vless
@@ -765,4 +723,77 @@ proxies:
     headers:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
+  udp: true
+- name: 🇭🇰 香港_3
+  server: 191.223.39.246
+  port: 443
+  type: vless
+  uuid: 16e7bbe3-1299-4ddb-a4d8-cb3c027e09c6
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM"
+    short-id: "c6b71ca78e0b8edf"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇯🇵 日本2_3
+  server: 107.148.2.129
+  port: 443
+  type: vless
+  uuid: 6feca70f-302a-4cfe-ad53-f6ac8c15c54f
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "bV_aPGlygkKzS8pTeDnO5wMSKYyPPwMD-2onTzzFj2Y"
+    short-id: "8cba9f8699227340"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇸🇬 新加坡_3
+  server: 107.149.188.172
+  port: 443
+  type: vless
+  uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g"
+    short-id: "d775f62d2182fd20"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇸🇬 新加坡2
+  server: 13.214.136.57
+  port: 50000
+  type: hysteria2
+  password: WYkP20f6ry2XbFsvQV1T4PPR
+  auth: WYkP20f6ry2XbFsvQV1T4PPR
+  sni: sg-transit-2.nebulacloud.win
+  skip-cert-verify: true
+  udp: true
+- name: 🇰🇷 韩国_2
+  server: 107.149.126.52
+  port: 443
+  type: vless
+  uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "e1beBiMjrdapDLRqDbOpKDFxJNMc6PsK4jCTNlfIOwU"
+    short-id: "bd4d01addd9e9d51"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
   udp: true
