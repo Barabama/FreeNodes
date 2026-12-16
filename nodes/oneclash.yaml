@@ -1,323 +1,479 @@
 proxies:
-- name: 🇺🇸_US_美国_1
-  port: 2375
-  server: 38.110.1.12
-  type: ss
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国_1
+  type: trojan
+  server: eccd74b4-sw7j40-t1bnjq-1krtb.cu.plebai.net
+  port: 15229
+  password: 60f6b4c4-9d70-11ed-a4d2-f23c9164ca5d
+  ip-version: dual
   udp: true
-  password: faBAoD54k87UJG7
+- name: 🇺🇸_US_美国_1
+  type: trojan
+  server: cloudgetservice.mcloudservice.site
+  port: 443
+  network: ws
+  password: aTArbZ2F0E
+  sni: uSa-vp-27.bLAzECLOUD.SITE
+  ws-opts:
+    path: /linkvkws
+  ip-version: dual
+  udp: true
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国_2
+  type: ss
+  server: cdn-p1-us.youku-dns.com
+  port: 11511
+  password: 77a12a3d-6df0-48c8-a189-b071fcda1456
+  ip-version: dual
+  udp: true
   cipher: aes-256-gcm
 - name: 🇺🇸_US_美国_2
-  port: 3306
-  server: 69.50.95.53
-  type: ss
+  type: trojan
+  server: 172.67.152.170
+  port: 443
+  network: ws
+  password: fefba36d-5142-42f1-b14d-db5249511d93
+  sni: 5ttt.191288.xyz
+  alpn:
+  - http/1.1
+  skip-cert-verify: false
+  ws-opts:
+    path: /BFBuPh4SuxTxCwkqKrjE
+  ip-version: dual
   udp: true
-  password: Y6R9pAtvxxzmGC
-  cipher: aes-256-gcm
 - name: 🇺🇸_US_美国_3
-  port: 5001
-  server: 69.50.95.218
-  type: ss
+  type: trojan
+  server: 172.67.214.21
+  port: 443
+  network: ws
+  password: 4be20cf1-6af1-4e87-ae5a-80d6ec30fecd
+  sni: 8io09.191268.xyz
+  alpn:
+  - http/1.1
+  skip-cert-verify: false
+  ws-opts:
+    path: /tvowuLtlha3zxRV9PS
+  ip-version: dual
   udp: true
-  password: Y6R9pAtvxxzmGC
-  cipher: aes-256-gcm
-- name: 🇨🇳_CN_中国->🇺🇸_US_美国
-  port: 40011
-  server: soonfrk.soon.guru
-  type: ss
-  udp: true
-  password: adb64f15-6d91-4950-824b-915f1842c1ca
-  cipher: chacha20-ietf-poly1305
 - name: 🇺🇸_US_美国_4
-  port: 5498
-  server: 69.50.95.53
-  type: ss
+  type: trojan
+  server: 172.66.168.209
+  port: 443
+  network: ws
+  password: aTArbZ2F0E
+  sni: uSa-vp-27.bLAzECLOUD.SITE
+  ws-opts:
+    path: /linkvkws
+  ip-version: dual
   udp: true
-  password: lGqs95QkFHo2NV
-  cipher: aes-256-gcm
 - name: 🇺🇸_US_美国_5
-  port: 8090
-  server: 38.114.114.69
-  type: ss
+  type: trojan
+  server: 104.21.26.17
+  port: 443
+  network: ws
+  password: 4f435a3a-dfb8-4c90-b637-8df8c5d44550
+  sni: m9rrrfgh.459.pp.ua
+  skip-cert-verify: true
+  ws-opts:
+    path: /l6lvY4hFZriQDBimbKYmPIggy
+    headers:
+      host: m9rrrfgh.459.pp.ua
+  ip-version: dual
   udp: true
-  password: PCnnH6SQSnfoS27
-  cipher: aes-256-gcm
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国_3
+  type: trojan
+  server: 36.151.251.59
+  port: 7815
+  password: RlzoEILU
+  skip-cert-verify: true
+  ip-version: dual
+  udp: true
+- name: 🇮🇸_IS_冰岛
+  type: ss
+  server: 37.235.49.152
+  port: 989
+  password: f8f7aCzcPKbsF8p3
+  ip-version: dual
+  udp: true
+  cipher: aes-256-cfb
 - name: 🇺🇸_US_美国_6
-  port: 7307
-  server: 23.150.248.192
-  type: ss
+  type: trojan
+  server: 104.21.78.243
+  port: 443
+  network: ws
+  password: 3d4ad187-b554-4300-bf71-d26c71962504
+  sni: FFfgtyy.7282728.XYZ
+  alpn:
+  - http/1.1
+  skip-cert-verify: false
+  ws-opts:
+    path: /WaHA3RC540rQ8PWqRcOEICAwmfH7
+  ip-version: dual
   udp: true
-  password: FoOiGlkAA9yPEGP
-  cipher: aes-256-gcm
+- name: 🇨🇳_CN_中国->🇨🇦_CA_加拿大
+  type: trojan
+  server: 36.151.251.61
+  port: 3744
+  password: RlzoEILU
+  skip-cert-verify: true
+  ip-version: dual
+  udp: true
 - name: 🇺🇸_US_美国_7
-  port: 9101
-  server: 69.50.93.113
-  type: ss
+  type: trojan
+  server: 104.21.42.250
+  port: 443
+  network: ws
+  password: 4be20cf1-6af1-4e87-ae5a-80d6ec30fecd
+  sni: 8io09.191268.xyz
+  alpn:
+  - http/1.1
+  skip-cert-verify: false
+  ws-opts:
+    path: /tvowuLtlha3zxRV9PS
+  ip-version: dual
   udp: true
-  password: e4FCWrgpkji3QY
-  cipher: aes-256-gcm
 - name: 🇺🇸_US_美国_8
-  port: 8888
-  server: 38.110.1.12
-  type: ss
-  udp: true
-  password: Y6R9pAtvxxzmGC
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_9
-  port: 6379
-  server: 69.50.95.218
-  type: ss
-  udp: true
-  password: zDNVedRFPQexG9v
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_10
-  port: 6697
-  server: 38.114.114.69
-  type: ss
-  udp: true
-  password: TEzjfAYq2IjtuoS
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_11
-  port: 8119
-  server: 69.50.95.53
-  type: ss
-  udp: true
-  password: cdBIDV42DCwnfIN
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_12
-  port: 5004
-  server: 69.50.93.113
-  type: ss
-  udp: true
-  password: g5MeD6Ft3CWlJId
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_13
-  port: 5600
-  server: 69.50.95.218
-  type: ss
-  udp: true
-  password: Y6R9pAtvxxzmGC
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_14
-  port: 3306
-  server: 38.114.114.69
-  type: ss
-  udp: true
-  password: Y6R9pAtvxxzmGC
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_15
-  port: 2376
-  server: 38.114.114.69
-  type: ss
-  udp: true
-  password: faBAoD54k87UJG7
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_16
-  port: 8080
-  server: 69.50.95.218
-  type: ss
-  udp: true
-  password: KixLvKzwjekG00rm
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_17
-  port: 7001
-  server: 67.220.95.125
-  type: ss
-  udp: true
-  password: RexnBgU7EV5ADxG
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_18
-  port: 3306
-  server: 23.150.248.29
-  type: ss
-  udp: true
-  password: Y6R9pAtvxxzmGC
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_19
-  port: 8119
-  server: 38.114.114.69
-  type: ss
-  udp: true
-  password: cdBIDV42DCwnfIN
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_20
-  port: 7306
-  server: 38.114.114.69
-  type: ss
-  udp: true
-  password: FoOiGlkAA9yPEGP
-  cipher: aes-256-gcm
-- name: 🇺🇸_US_美国_21
-  port: 3389
-  server: 69.50.95.53
-  type: ss
-  udp: true
-  password: Y6R9pAtvxxzmGC
-  cipher: aes-256-gcm
-- name: 🇷🇺_RU_俄罗斯->🇦🇫_AF_阿富汗
-  port: 9033
-  server: 217.30.10.18
-  type: ss
-  udp: true
-  password: UTJA57ypk2XKQpnm
-  cipher: aes-256-cfb
-- name: 🇻🇳_VN_越南
-  type: ss
-  server: 103.186.154.53
-  port: 38388
-  cipher: aes-256-cfb
-  password: Xn8jKdmDM00IeO%#$#fJAMtsEAEUOpH/YWYtYqDFnT0SV
-  udp: true
-- name: 🇻🇳_VN_越南_1
-  type: ss
-  server: 103.186.155.207
-  port: 38388
-  cipher: aes-256-cfb
-  password: Xn8jKdmDM00IeO%#$#fJAMtsEAEUOpH/YWYtYqDFnT0SV
-  udp: true
-- name: 🇦🇪_AE_阿拉伯联合酋长国
-  type: vless
-  server: nlety.ksnodes.net
+  type: trojan
+  server: 172.67.138.187
   port: 443
-  uuid: b6ce8a51-19b9-4979-91ba-b4298c26d5fc
-  servername: nlety.ksnodes.net
-  tls: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  udp: true
-- name: 🇻🇳_VN_越南_2
-  type: ss
-  server: 103.186.155.224
-  port: 38388
-  cipher: aes-256-cfb
-  password: Xn8jKdmDM00IeO%#$#fJAMtsEAEUOpH/YWYtYqDFnT0SV
-  udp: true
-- name: 🇯🇵_JP_日本
-  type: vless
-  server: 103.13.19.227
-  port: 443
-  uuid: ce069292-c8bf-40dd-a6b1-87818a1e64e9
   network: ws
-  servername: 1-aym.pages.dev
-  tls: true
+  password: 3d4ad187-b554-4300-bf71-d26c71962504
+  sni: FFfgtyy.7282728.XYZ
   ws-opts:
-    path: /fp=chrome
+    path: /WaHA3RC540rQ8PWqRcOEICAwmfH7
+  ip-version: dual
+  udp: true
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国_4
+  type: trojan
+  server: ad7dc62e-sw9ds0-swy6li-tni2.cu.plebai.net
+  port: 15229
+  password: 5e2f888c-68ef-11ef-96ca-f23c9164ca5d
+  ip-version: dual
+  udp: true
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国_5
+  type: vmess
+  server: v5.heduian.link
+  port: 30805
+  uuid: cbb3f877-d1fb-344c-87a9-d153bffd5484
+  network: ws
+  sni: ''
+  skip-cert-verify: true
+  ws-opts:
+    path: /oooo
     headers:
-      Host: 1-aym.pages.dev
+      host: ocbc.com
+  ip-version: dual
   udp: true
-- name: 🇻🇳_VN_越南_3
+  alterId: 2
+  cipher: auto
+- name: 🇷🇺_RU_俄罗斯
   type: ss
-  server: 103.186.154.147
-  port: 38388
+  server: 185.231.233.112
+  port: 989
+  password: f8f7aCzcPKbsF8p3
+  ip-version: dual
+  udp: true
   cipher: aes-256-cfb
-  password: Xn8jKdmDM00IeO%#$#fJAMtsEAEUOpH/YWYtYqDFnT0SV
-  udp: true
-- name: 🇻🇳_VN_越南_4
-  type: ss
-  server: 103.186.155.35
-  port: 38388
-  cipher: aes-256-cfb
-  password: Xn8jKdmDM00IeO%#$#fJAMtsEAEUOpH/YWYtYqDFnT0SV
-  udp: true
-- name: 🇩🇪_DE_德国
-  type: vless
-  server: bero-3.bexum.fun
-  port: 9443
-  uuid: cbf10015-d51a-4a7c-b13a-3c6091135d93
-  servername: bero-3.bexum.fun
-  tls: true
-  flow: xtls-rprx-vision
-  client-fingerprint: chrome
-  udp: true
-- name: 🇻🇳_VN_越南_5
-  type: ss
-  server: 103.186.154.157
-  port: 38388
-  cipher: aes-256-cfb
-  password: Xn8jKdmDM00IeO%#$#fJAMtsEAEUOpH/YWYtYqDFnT0SV
-  udp: true
-- name: 🇺🇸_US_美国
-  type: vless
-  server: 104.17.72.206
+- name: 🇺🇸_US_美国->🇪🇸_ES_西班牙
+  type: trojan
+  server: 172.67.142.21
   port: 2053
-  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
   network: ws
-  servername: sni.111000.indevs.in
-  tls: true
+  password: aeituqOkfYhy
+  sni: tasnim.andishehnegariran.ir
+  skip-cert-verify: false
   ws-opts:
-    headers:
-      Host: sni.111000.indevs.in
+    path: /🆔@M3HDIO1
+  ip-version: dual
   udp: true
-- name: 🇩🇪_DE_德国_1
+- name: 🇺🇸_US_美国_9
+  type: trojan
+  server: 104.21.57.88
+  port: 443
+  network: ws
+  password: 072f4db4-d89d-420d-9d9e-045ed8d5c9cc
+  sni: 10tyu.iran.pp.ua
+  skip-cert-verify: false
+  ws-opts:
+    path: /VEP415T5mby2DulPWRIwOavJd
+    headers:
+      host: 10tyu.iran.pp.ua
+  ip-version: dual
+  udp: true
+- name: 🇨🇳_CN_中国->🇺🇸_US_美国_6
+  type: trojan
+  server: 4cd97367-sw7j40-swy6li-tni2.cu.plebai.net
+  port: 15229
+  password: 5e2f888c-68ef-11ef-96ca-f23c9164ca5d
+  ip-version: dual
+  udp: true
+- name: 🇨🇳_CN_中国_1
+  type: vmess
+  server: v29.heduian.link
+  port: 30829
+  uuid: cbb3f877-d1fb-344c-87a9-d153bffd5484
+  network: ws
+  ws-opts:
+    path: /oooo
+    headers:
+      host: v29.heduian.link
+  ip-version: dual
+  udp: true
+  alterId: 2
+  cipher: auto
+- name: 🇨🇳_CN_中国->🇬🇧_GB_英国
+  type: trojan
+  server: 36.151.251.61
+  port: 8513
+  password: RlzoEILU
+  skip-cert-verify: true
+  ip-version: dual
+  udp: true
+- name: 🇨🇳_CN_中国_2
+  type: ss
+  server: 62.60.231.81
+  port: 39008
+  password: W7fIo8Gp6TLb1YHZNH1fu5
+  ip-version: dual
+  udp: true
+  cipher: chacha20-ietf-poly1305
+- name: 🇩🇪_DE_德国
+  type: ss
+  server: 45.87.175.166
+  port: 8080
+  password: 4a2rfixophdjffa8KVA4Aa
+  ip-version: dual
+  udp: true
+  cipher: chacha20-ietf-poly1305
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_1
+  type: vmess
+  server: 104.19.21.230
+  port: 2052
+  cipher: auto
+  uuid: d6b6d982-d52f-465a-b988-85670b23f64a
+  alterId: 0
+  sni: cdn1.freegradely.xyz
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_2
+  type: vmess
+  server: 104.19.21.73
+  port: 2052
+  cipher: auto
+  uuid: d6b6d982-d52f-465a-b988-85670b23f64a
+  alterId: 0
+  sni: ''
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_3
+  type: vmess
+  server: 104.19.47.45
+  port: 2086
+  cipher: auto
+  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
+  alterId: 0
+  sni: ''
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_4
+  type: vmess
+  server: 104.19.42.49
+  port: 2052
+  cipher: auto
+  uuid: d6b6d982-d52f-465a-b988-85670b23f64a
+  alterId: 0
+  sni: ''
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_5
+  type: vmess
+  server: www.visa.com
+  port: 2086
+  cipher: auto
+  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
+  alterId: 0
+  sni: ''
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_6
+  type: vmess
+  server: 104.19.38.62
+  port: 2086
+  cipher: auto
+  uuid: 29eebb60-b27b-4a9d-bba5-947763d9205e
+  alterId: 0
+  sni: ip006.3196772.xyz
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_7
+  type: vmess
+  server: 172.64.233.43
+  port: 2086
+  cipher: auto
+  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
+  alterId: 0
+  sni: ''
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_8
+  type: vmess
+  server: 162.159.140.19
+  port: 2086
+  cipher: auto
+  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
+  alterId: 0
+  network: ws
+- name: 🇮🇸_IS_冰岛_2
+  type: ss
+  server: 37.235.49.152
+  port: 989
+  password: f8f7aCzcPKbsF8p3
+  cipher: aes-256-cfb
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_9
+  type: vmess
+  server: 104.26.0.50
+  port: 2086
+  cipher: auto
+  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
+  alterId: 0
+  sni: ''
+  network: ws
+- name: 🇺🇸_US_美国->🇫🇷_FR_法国
+  type: vmess
+  server: 172.67.130.140
+  port: 2082
+  cipher: auto
+  uuid: 112ac36f-3f53-4e26-8371-d25c028e1b9a
+  alterId: 0
+  sni: ''
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_10
+  type: vmess
+  server: 104.19.123.31
+  port: 2052
+  cipher: auto
+  uuid: d6b6d982-d52f-465a-b988-85670b23f64a
+  alterId: 0
+  sni: cdn3.freegradely.xyz
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_11
+  type: vmess
+  server: 162.159.140.93
+  port: 2086
+  cipher: auto
+  uuid: e9e3cc13-db48-4cc1-8c24-7626439a5339
+  alterId: 0
+  network: ws
+- name: 🇺🇸_US_美国->🇨🇦_CA_加拿大_12
+  type: vmess
+  server: 172.64.198.249
+  port: 2052
+  cipher: auto
+  uuid: d6b6d982-d52f-465a-b988-85670b23f64a
+  alterId: 0
+  sni: ''
+  network: ws
+- name: 🇬🇧_GB_英国->🇬🇪_GE_格鲁吉亚
   type: vless
-  server: 148.253.208.98
-  port: 20222
-  uuid: faed8940-ce1a-4613-a05b-65d833e3346b
-  servername: stats.vk-portal.net
+  server: 85.234.114.53
+  port: 22231
+  uuid: afcac633-0e1a-46c3-bef2-cc01cc0097c8
+  servername: r1.mizulina.top
   tls: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  udp: true
+- name: 🇵🇱_PL_波兰
+  type: vless
+  server: pl.prostosetup.org
+  port: 443
+  uuid: 1b43419a-b711-40d4-a0ee-eb5c73e60c92
+  servername: pl.prostosetup.org
+  tls: true
+  flow: xtls-rprx-vision
   client-fingerprint: chrome
   reality-opts:
-    public-key: "USzu7jEsyeyLjhJ_w8Wm76bd6bSXy8TciAojicQKAHk"
-    short-id: "48e9a51281c1"
+    public-key: "ps7eCLLKAqgSGPFRQl1-R1PhzUeO1Z1EwNl02Ac63UA"
+    short-id: "514d02a2addd6476"
   udp: true
-- name: 🇰🇷_KR_韩国->🇯🇵_JP_日本
-  type: vless
-  server: 14.35.236.28
-  port: 37173
-  uuid: 00000000-0000-4000-8000-000000000000
-  network: ws
-  servername: 8a005khup3.mesa.ip-ddns.com
-  tls: true
-  ws-opts:
-    path: /@Marisa_kristifp=chrome
-    headers:
-      Host: 8a005khup3.mesa.ip-ddns.com
-  udp: true
-- name: 🇻🇳_VN_越南_6
-  type: ss
-  server: 103.186.154.183
-  port: 38388
-  cipher: aes-256-cfb
-  password: Xn8jKdmDM00IeO%#$#fJAMtsEAEUOpH/YWYtYqDFnT0SV
-  udp: true
-- name: 🇺🇸_US_美国_1_2
-  type: vless
-  server: 188.114.98.0
-  port: 2096
-  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
-  network: ws
-  servername: sni.111000.indevs.in
-  tls: true
-  ws-opts:
-    path: /?Telegram%F0%9F%87%A8%F0%9F%87%B3+%40WangCai2=
-    headers:
-      Host: sni.111000.indevs.in
-  udp: true
-- name: 🇲🇾_MY_马来西亚->🇫🇷_FR_法国
+- name: 🇲🇾_MY_马来西亚->🇺🇸_US_美国
   type: vmess
-  server: v35.hdacd.com
-  port: 30835
+  server: v24.hdacd.com
+  port: 30824
   uuid: cbb3f877-d1fb-344c-87a9-d153bffd5484
   alterId: 2
   cipher: auto
   tls: false
   skip-cert-verify: false
   udp: true
-- name: 🇩🇪_DE_德国_2
+- name: 🇳🇱_NL_荷兰
   type: vless
-  server: 62.60.217.95
+  server: 144.124.228.113
   port: 443
-  uuid: 8ef19221-6d5e-4bce-baa1-7c043eae3309
-  servername: stats.vk-portal.net
+  uuid: ea484535-0170-4ec8-bb3c-a9dbaa7412d7
+  servername: nl3.panel11.ru
   tls: true
   flow: xtls-rprx-vision
   client-fingerprint: chrome
   reality-opts:
-    public-key: "6eN2NciEaZis5J4muRRqpfLQ1OglI3A8lNSTmAGo6Do"
-    short-id: "3c6fc84d"
+    public-key: "odHeTqoDcoPA6jeZStmaFPqoFg0ZiWwOKREEB0X-ez4"
+    short-id: "e069bfaf9ba2069c"
   udp: true
-- name: 🇺🇸_US_美国_2_2
+- name: 🇭🇰_HK_中国香港->🇹🇼_TW_中国台湾
   type: vmess
-  server: 82.198.246.97
+  server: world.t.51guangtaobao.com
+  port: 2510
+  uuid: 1d3d868e-ae7b-3762-b9d9-a7f267494c7e
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  udp: true
+- name: 🇺🇸_US_美国->🇨🇭_CH_瑞士
+  type: trojan
+  server: 90081bb25c.node.tro.cac.cab
+  port: 45553
+  password: 4f4d1167-ef14-4304-9bce-0740472503ef
+  sni: ch.01.naiun.bilibili.com
+  skip-cert-verify: true
+  tls: false
+  udp: true
+- name: 🇫🇮_FI_芬兰
+  type: ss
+  server: 109.107.182.229
+  port: 51544
+  cipher: chacha20-ietf-poly1305
+  password: MZeSTvpl2uoey1R0frhPyJ
+  udp: true
+- name: 🇩🇪_DE_德国_2
+  type: vless
+  server: 178.215.238.148
+  port: 8443
+  uuid: 21c1132b-068c-46fb-880e-3268f6a30e7f
+  network: raw
+  servername: eh.vk.com
+  tls: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "Crjd0I6hcasRXZcfNf7cs-YtJLpQ8u-t1CbwHIDAciU"
+    short-id: "478dc6"
+  udp: true
+- name: 🇭🇰_HK_中国香港
+  type: vless
+  server: 47.83.153.19
+  port: 59750
+  uuid: 9e76cfb8-b7a6-40f6-c2aa-9905aa19f31b
+  servername: www.amd.com
+  tls: true
+  flow: xtls-rprx-vision
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "W9BjX6YmCIVsjhKMlz233Yoe0xcf0SVHfvPKqbf3vCg"
+  udp: true
+- name: 🇺🇸_US_美国->🇸🇬_SG_新加坡
+  type: vmess
+  server: gtm-sg-cc54q7d1q01.365cloud0285.com
+  port: 6004
+  uuid: a030842a-d29a-4ea9-a776-14fc4b9e102d
+  alterId: 0
+  cipher: auto
+  tls: false
+  skip-cert-verify: false
+  udp: true
+- name: 🇺🇸_US_美国
+  type: vmess
+  server: 82.198.246.214
   port: 180
   uuid: d13fc2f5-3e05-4795-81eb-44143a09e552
   alterId: 0
@@ -325,39 +481,86 @@ proxies:
   tls: false
   skip-cert-verify: false
   udp: true
-- name: 🇰🇷_KR_韩国
+- name: 🇩🇪_DE_德国_1
   type: vless
-  server: 119.205.128.200
-  port: 15993
-  uuid: 26524cce-d514-4014-a426-365fb266a14d
-  network: ws
-  servername: mug.support.gfw.hidns.co
+  server: 87.120.126.205
+  port: 443
+  uuid: 91e120bc-159a-4390-b4e1-197b19602ea0
+  servername: sub.sbrf-cdn342.ru
   tls: true
-  client-fingerprint: chrome
-  ws-opts:
-    path: /danfengfp=chrome
-    headers:
-      Host: mug.support.gfw.hidns.co
+  flow: xtls-rprx-vision
+  client-fingerprint: qq
   udp: true
 - name: 🇱🇻_LV_拉脱维亚
   type: vless
-  server: 169.40.1.34
-  port: 443
-  uuid: 6202b230-417c-4d8e-b624-0f71afa9c75d
-  network: ws
-  servername: sni.111000.v6.rocks
+  server: 90.156.254.164
+  port: 19562
+  uuid: 5b96be74-656d-4bb7-85c2-d2d8a3b7c2f3
+  network: raw
+  servername: yahoo.com
   tls: true
-  ws-opts:
-    path: /?ed=2560
-    headers:
-      Host: sni.111000.v6.rocks
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "T66pm2f_PN4Hya_A_5K0X1HQb717SUCODyoUO7Gk3Ws"
+    short-id: "9e"
   udp: true
-- name: 🇰🇿_KZ_哈萨克斯坦
+- name: 🇺🇸_US_美国->🇫🇷_FR_法国_2
   type: trojan
-  server: kz-1.bexum.fun
-  port: 5443
-  password: BmVb9TGoytYhaLnZhkrVCtx8khbQFTA_
-  sni: kz-1.bexum.fun
-  skip-cert-verify: false
+  server: 90081bb25c.node.tro.cac.cab
+  port: 45619
+  password: 4f4d1167-ef14-4304-9bce-0740472503ef
+  sni: fr.01.naiun.bilibili.com
+  skip-cert-verify: true
   tls: false
+  udp: true
+- name: 🇨🇦_CA_加拿大
+  type: ss
+  server: 15.223.186.62
+  port: 443
+  cipher: aes-256-cfb
+  password: amazonskr05
+  udp: true
+- name: 🇫🇮_FI_芬兰_1
+  type: ss
+  server: 195.133.2.2
+  port: 34898
+  cipher: chacha20-ietf-poly1305
+  password: v2LIewZzNUsIrqODr22FVc
+  udp: true
+- name: 🇫🇮_FI_芬兰_2
+  type: vless
+  server: 138.124.244.248
+  port: 443
+  uuid: 476caa1d-7c04-48ab-8de5-2c1af0d13a66
+  servername: yahoo.com
+  tls: true
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "PYX0lu3m0L_h28eW4186s63gRFHXoTc3K9wKeFewDUQ"
+    short-id: "e9a8"
+  udp: true
+- name: 🇺🇸_US_美国_1_2
+  type: trojan
+  server: 90081bb25c.node.tro.cac.cab
+  port: 47909
+  password: 4f4d1167-ef14-4304-9bce-0740472503ef
+  sni: is.01.naiun.bilibili.com
+  skip-cert-verify: true
+  tls: false
+  udp: true
+- name: 🇺🇸_US_美国->🇦🇿_AZ_阿塞拜疆
+  type: trojan
+  server: 90081bb25c.node.tro.cac.cab
+  port: 41943
+  password: 4f4d1167-ef14-4304-9bce-0740472503ef
+  sni: az.01.naiun.bilibili.com
+  skip-cert-verify: true
+  tls: false
+  udp: true
+- name: 🇷🇺_RU_俄罗斯_2
+  type: ss
+  server: 45.140.169.216
+  port: 30129
+  cipher: aes-256-gcm
+  password: c5fcdf7829112cb4
   udp: true

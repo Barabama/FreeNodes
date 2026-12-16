@@ -387,7 +387,7 @@ proxies:
   sni: zhilegelian444.bpca2026.top
   skip-cert-verify: true
   udp: true
-- name: 🇯🇵 日本_2
+- name: 🇯🇵 日本1
   server: 45.76.100.165
   port: 443
   type: vless
@@ -457,10 +457,10 @@ proxies:
     v2ray-http-upgrade: false
   udp: true
 - name: 🇭🇰 香港_2
-  server: 191.223.39.246
+  server: 191.223.39.187
   port: 443
   type: vless
-  uuid: 16e7bbe3-1299-4ddb-a4d8-cb3c027e09c6
+  uuid: 57551bb5-f879-46aa-842a-f3601269b195
   tls: true
   tfo: false
   flow: xtls-rprx-vision
@@ -473,23 +473,35 @@ proxies:
   network: tcp
   udp: true
 - name: 🇯🇵 日本2_2
-  server: 107.148.2.129
+  server: 139.162.91.137
   port: 443
   type: vless
-  uuid: 6feca70f-302a-4cfe-ad53-f6ac8c15c54f
+  uuid: 5e6575a1-459c-4077-ac3d-92dea966ad7c
   tls: true
   tfo: false
-  flow: xtls-rprx-vision
   skip-cert-verify: true
   reality-opts:
-    public-key: "bV_aPGlygkKzS8pTeDnO5wMSKYyPPwMD-2onTzzFj2Y"
-    short-id: "8cba9f8699227340"
-  servername: www.17173.com
+    public-key: "4LfX16VwHkHQzoZ04o2VnO85N1o_Y8OcoJwfYdfaIGw"
+    short-id: "0c0c806b"
+  servername: itunes.apple.com
   client-fingerprint: chrome
-  network: tcp
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
   udp: true
 - name: 🇸🇬 新加坡_2
-  server: 107.149.188.172
+  server: f01.fzvip1.com
+  port: 27200
+  type: trojan
+  password: fad9c91a-2f3e-4c44-aa99-d46d695575f0
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: 🇸🇬 新加坡2_2
+  server: 107.149.188.44
   port: 443
   type: vless
   uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
@@ -504,20 +516,35 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇸🇬 新加坡2_2
-  server: 13.214.136.57
-  port: 50000
-  type: hysteria2
-  password: WYkP20f6ry2XbFsvQV1T4PPR
-  auth: WYkP20f6ry2XbFsvQV1T4PPR
-  sni: sg-transit-2.nebulacloud.win
+- name: 🇹🇼 台湾4
+  server: 104.192.82.14
+  port: 443
+  type: vless
+  uuid: 47a3fa93-16a5-4134-bb22-c3ce7a2a9205
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M"
+    short-id: "664f6c2dcbea3b3d"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇯🇵 日本_2
+  server: f01.fzvip1.com
+  port: 27160
+  type: trojan
+  password: fad9c91a-2f3e-4c44-aa99-d46d695575f0
+  sni: www.biliimg.com
   skip-cert-verify: true
   udp: true
 - name: 🇰🇷 韩国_2
-  server: 107.149.126.52
+  server: 107.149.126.23
   port: 443
   type: vless
-  uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+  uuid: fc1f175c-e90b-436f-8814-f4a742e6fa0e
   tls: true
   tfo: false
   flow: xtls-rprx-vision
@@ -529,15 +556,6 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇭🇰 香港2_3
-  server: ibsdsf.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 2902c46c8493
-  client-fingerprint: chrome
-  udp: true
-  sni: docs.microsoft.com
-  skip-cert-verify: true
 - name: 🇯🇵 日本3_3
   server: 139.162.91.182
   port: 443
@@ -652,7 +670,7 @@ proxies:
   sni: zhilegelian444.bpca2026.top
   skip-cert-verify: true
   udp: true
-- name: 🇯🇵 日本1
+- name: 🇯🇵 日本1_2
   server: 45.76.100.165
   port: 443
   type: vless
@@ -672,15 +690,6 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇭🇰 香港3_3
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  type: anytls
-  password: 0324fbc29561
-  client-fingerprint: chrome
-  udp: true
-  sni: images.ctfassets.net
-  skip-cert-verify: true
 - name: 🇺🇸 美国_3
   server: 172.235.51.71
   port: 443
@@ -721,22 +730,6 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇭🇰 香港_3
-  server: 191.223.39.187
-  port: 443
-  type: vless
-  uuid: 57551bb5-f879-46aa-842a-f3601269b195
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "pXPZwv2ozs6qlhDc_yQ6cQRHnSLEitYW999qyD3-qHM"
-    short-id: "c6b71ca78e0b8edf"
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
 - name: 🇯🇵 日本2_3
   server: 139.162.91.137
   port: 443
@@ -757,56 +750,169 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇸🇬 新加坡_3
+- name: 🇳🇱 荷兰
+  server: 48.102.167.68
+  port: 443
+  type: vless
+  uuid: 9f6cb107-93db-4b1a-baf8-8b557d9f0921
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "JU4raPtQVSMnDE7qcak9XI4Eo4DHOfqtT8Gef43uQV8"
+    short-id: "b79e34c67850ba15"
+  servername: www.asus.com
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: 🇩🇪 德国
+  server: 78.47.57.251
+  port: 443
+  type: vless
+  uuid: df51af29-7422-4aa7-84ce-6b3a02f06572
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "XlmKBwO7OHMchXlNNntDNZ9de946d3_2ot8R-mPZmXE"
+    short-id: "a7eaa85e1caf87f3"
+  servername: www.asus.com
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: 🇺🇸 美国4
+  server: 5.161.29.23
+  port: 443
+  type: vless
+  uuid: cdb5ab76-8610-45d9-b22d-dbb351e2b135
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "IYPQm99cxRVVB_mrSBDHwfcuuCLBN0VtBmVf7Ad8Gjk"
+    short-id: "f79125b987dc2e81"
+  servername: www.python.org
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: 🇩🇪 德国2
+  server: 91.98.98.152
+  port: 443
+  type: vless
+  uuid: e3861ee2-1512-496c-bd5f-c49ca2608776
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "GWAB1Wid-gJl3-jfLmi_2Ab4qv_2pPEJZlnK2hNQczk"
+    short-id: "158e0d07275f5969"
+  servername: www.asus.com
+  client-fingerprint: firefox
+  network: tcp
+  udp: true
+- name: 🇭🇰 香港_3
+  server: 56481.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  client-fingerprint: chrome
+  udp: true
+  sni: images.ctfassets.net
+  skip-cert-verify: true
+- name: 🇭🇰 香港2_3
   server: f01.fzvip1.com
-  port: 27200
+  port: 27120
   type: trojan
-  password: fad9c91a-2f3e-4c44-aa99-d46d695575f0
+  password: 90872b72-de10-4bd8-8a24-d7e69ed4c073
   sni: www.biliimg.com
   skip-cert-verify: true
+  udp: true
+- name: 🇸🇬 新加坡_3
+  server: 178.83.114.96
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
   udp: true
 - name: 🇸🇬 新加坡2_3
-  server: 107.149.188.44
-  port: 443
-  type: vless
-  uuid: 2ff1811e-b948-43c4-8f43-2f0f004ced75
+  server: 178.83.114.62
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   tls: true
-  tfo: false
-  flow: xtls-rprx-vision
   skip-cert-verify: true
-  reality-opts:
-    public-key: "8-mXzYkKz20Ky5o_BWYYvFDBiFn6jPgG37dJ9A8c51g"
-    short-id: "d775f62d2182fd20"
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
-  udp: true
-- name: 🇹🇼 台湾4
-  server: 104.192.82.14
-  port: 443
-  type: vless
-  uuid: 47a3fa93-16a5-4134-bb22-c3ce7a2a9205
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "k-AA9X2MUfS1okFJce-5Cxv8FR3Jg0WwCpM8rs8Ul1M"
-    short-id: "664f6c2dcbea3b3d"
-  servername: www.17173.com
-  client-fingerprint: chrome
-  network: tcp
+  servername: xmfhlpy.com
   udp: true
 - name: 🇯🇵 日本_3
-  server: f01.fzvip1.com
-  port: 27160
-  type: trojan
-  password: fad9c91a-2f3e-4c44-aa99-d46d695575f0
-  sni: www.biliimg.com
+  server: 107.148.1.36
+  port: 443
+  type: vless
+  uuid: d965e537-4647-4861-8e1e-186c8361c78d
+  tls: true
+  tfo: false
+  flow: xtls-rprx-vision
   skip-cert-verify: true
+  reality-opts:
+    public-key: "bV_aPGlygkKzS8pTeDnO5wMSKYyPPwMD-2onTzzFj2Y"
+    short-id: "8cba9f8699227340"
+  servername: www.17173.com
+  client-fingerprint: chrome
+  network: tcp
+  udp: true
+- name: 🇭🇰 香港3_3
+  server: 151.247.44.6
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇭🇰 香港1
+  server: 151.247.44.8
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇯🇵 日本5
+  server: 139.162.91.209
+  port: 443
+  type: vless
+  uuid: 3bab6a50-6e9e-49b7-b3cb-35a8b698c99e
+  tls: true
+  tfo: false
+  skip-cert-verify: true
+  reality-opts:
+    public-key: "BGiNsUy2Ie9RV9oeisDR6dccAOXrUJuXK-9FfN4zI0c"
+    short-id: "83fcd6d1"
+  servername: itunes.apple.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+    v2ray-http-upgrade: false
   udp: true
 - name: 🇰🇷 韩国_3
-  server: 107.149.126.23
+  server: 107.149.126.53
   port: 443
   type: vless
   uuid: fc1f175c-e90b-436f-8814-f4a742e6fa0e
@@ -820,4 +926,12 @@ proxies:
   servername: www.17173.com
   client-fingerprint: chrome
   network: tcp
+  udp: true
+- name: 🇰🇷 韩国2
+  server: f01.fzvip1.com
+  port: 27190
+  type: trojan
+  password: 90872b72-de10-4bd8-8a24-d7e69ed4c073
+  sni: www.biliimg.com
+  skip-cert-verify: true
   udp: true
