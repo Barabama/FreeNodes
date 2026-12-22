@@ -878,27 +878,50 @@ proxies:
       Host: itunes.apple.com
     v2ray-http-upgrade: false
   udp: true
-- name: 🇭🇰 香港2_3
-  server: 151.247.44.16
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
+- name: 🇨🇦 加拿大2
+  server: 178.93.212.96
+  port: 11371
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
   tls: true
-  tfo: false
-  flow: xtls-rprx-vision
   skip-cert-verify: true
-  reality-opts:
-    public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
-    short-id: "d4b7e8c1a9f2b3e5"
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇨🇦 加拿大3
+  server: 178.93.212.143
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇭🇰 香港1
+  server: f01.fzvip1.com
+  port: 27120
+  type: trojan
+  password: 5a7a23b9-0699-4bd6-b558-cc57fe3f8ed4
+  sni: www.biliimg.com
+  skip-cert-verify: true
   udp: true
 - name: 🇭🇰 香港3_3
-  server: 191.223.39.92
+  server: ibsdsf.df6h451rh.xin
+  port: 443
+  type: anytls
+  password: 2902c46c8493
+  client-fingerprint: chrome
+  udp: true
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+- name: 🇭🇰 香港2_3
+  server: 191.223.39.121
   port: 443
   type: vless
-  uuid: 2d526093-4fbf-41aa-9cdd-34713ac568f1
+  uuid: 160f4020-4f32-4f6f-9d69-f45cd0089d49
   tls: true
   tfo: false
   flow: xtls-rprx-vision
@@ -910,24 +933,8 @@ proxies:
   client-fingerprint: chrome
   network: tcp
   udp: true
-- name: 🇸🇬 新加坡_3
-  server: 178.83.114.88
-  port: 52014
-  type: vless
-  uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
-  tls: true
-  tfo: false
-  flow: xtls-rprx-vision
-  skip-cert-verify: true
-  reality-opts:
-    public-key: "JUkCK2CiHZ92Em3r49FEwQ8HXflDOnPXYWnrSmDG22s"
-    short-id: "d4b7e8c1a9f2b3e5"
-  servername: cloudflare.com
-  client-fingerprint: random
-  network: tcp
-  udp: true
-- name: 🇯🇵 日本6_3
-  server: 82.47.148.33
+- name: 🇮🇳 印度_3
+  server: 155.117.141.6
   port: 11371
   type: vmess
   uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
@@ -937,8 +944,52 @@ proxies:
   skip-cert-verify: true
   servername: xmfhlpy.com
   udp: true
-- name: 🇮🇳 印度_3
-  server: 155.117.141.16
+- name: 🇨🇦 加拿大
+  server: 178.93.212.144
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇰🇷 韩国
+  server: f01.fzvip1.com
+  port: 27190
+  type: trojan
+  password: 5a7a23b9-0699-4bd6-b558-cc57fe3f8ed4
+  sni: www.biliimg.com
+  skip-cert-verify: true
+  udp: true
+- name: 🇸🇬 新加坡_3
+  server: 158.173.142.208
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇸🇬 新加坡2
+  server: 151.247.107.35
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
+  udp: true
+- name: 🇸🇬 新加坡3
+  server: 158.173.142.209
+  port: 19999
+  type: ss
+  cipher: aes-256-gcm
+  password: ZRpgaBeGxtENIXgvhpkZBKz9GnWRS2dYcx9O+a2iwN4=
+  udp: true
+- name: 🇸🇬 新加坡4
+  server: 178.83.114.43
   port: 52014
   type: vless
   uuid: 652c1a22-1b2a-42f0-8b01-16de5ca99da3
@@ -952,4 +1003,15 @@ proxies:
   servername: cloudflare.com
   client-fingerprint: random
   network: tcp
+  udp: true
+- name: 🇺🇸 美国4
+  server: 82.110.49.17
+  port: 1270
+  type: vmess
+  uuid: 5c040f1d-45db-43bd-8d46-e4950e433735
+  alterId: 0
+  cipher: auto
+  tls: true
+  skip-cert-verify: true
+  servername: xmfhlpy.com
   udp: true
