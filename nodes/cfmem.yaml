@@ -78,8 +78,26 @@ proxies:
   servername: cn.cremedelamer.com
   sni: cn.cremedelamer.com
   skip-cert-verify: true
-- type: hysteria
+- type: vless
   name: 🇺🇸_US_美国_IPV4 (7)
+  server: 172.235.50.209
+  port: 443
+  uuid: 1d53bb9d-5c26-4706-b067-a09df0d22578
+  tls: true
+  servername: itunes.apple.com
+  sni: itunes.apple.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "eHN-Pl9ZQX_SHlIYSUWV-YF4BHDo2d2zKRC4FPF-HTU"
+    short-id: "0c2ca327"
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- type: hysteria
+  name: 🇺🇸_US_美国_IPV4 (8)
   server: 137.175.82.41
   port: 25674
   password: dongtaiwang.com
@@ -93,7 +111,7 @@ proxies:
   down: '20'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (8)
+  name: 🇺🇸_US_美国_IPV4 (9)
   server: 137.175.82.41
   port: 25673
   password: dongtaiwang.com
@@ -107,7 +125,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (9)
+  name: 🇺🇸_US_美国_IPV4 (10)
   server: 137.175.82.41
   port: 25672
   password: dongtaiwang.com
@@ -121,7 +139,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (10)
+  name: 🇺🇸_US_美国_IPV4 (11)
   server: 137.175.82.41
   port: 25671
   password: dongtaiwang.com
@@ -135,7 +153,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (11)
+  name: 🇺🇸_US_美国_IPV4 (12)
   server: 137.175.82.41
   port: 45678
   password: dongtaiwang.com
@@ -149,7 +167,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (12)
+  name: 🇺🇸_US_美国_IPV4 (13)
   server: 204.202.24.22
   port: 35678
   password: dongtaiwang.com
@@ -163,7 +181,7 @@ proxies:
   down: '20'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (13)
+  name: 🇺🇸_US_美国_IPV4 (14)
   server: 204.202.24.21
   port: 35678
   password: dongtaiwang.com
@@ -206,21 +224,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 929bd1552ca3
-- type: vless
-  name: 🇺🇦_UA_乌克兰_IPV4
-  server: 91.196.163.185
-  port: 443
-  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-  tls: true
-  servername: uk1.connectsuite.org
-  sni: uk1.connectsuite.org
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /cdn-cgi/ws
-    headers:
-      Host: uk1.connectsuite.org
 - type: hysteria2
   name: 🇫🇷_FR_法国_IPV6
   server: 2001:bc8:32d7:17b::6
@@ -241,24 +244,6 @@ proxies:
   skip-cert-verify: true
 - type: hysteria2
   name: 🇫🇷_FR_法国_IPV6 (3)
-  server: 2001:bc8:32d7:17b::11
-  port: 22000
-  password: dongtaiwang.com
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-- type: hysteria2
-  name: 🇫🇷_FR_法国_IPV6 (4)
-  server: 2001:bc8:32d7:17b::13
-  port: 22000
-  password: dongtaiwang.com
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-- type: hysteria2
-  name: 🇫🇷_FR_法国_IPV6 (5)
   server: 2001:bc8:32d7:17b::4
   port: 22000
   password: dongtaiwang.com
@@ -267,7 +252,7 @@ proxies:
   sni: www.microsoft.com
   skip-cert-verify: true
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (14)
+  name: 🇺🇸_US_美国_IPV4 (15)
   server: 204.202.24.20
   port: 35678
   password: dongtaiwang.com
@@ -280,46 +265,8 @@ proxies:
   up: '100'
   down: '100'
   auth-str: dongtaiwang.com
-- type: hysteria2
-  name: 🇫🇷_FR_法国_IPV6 (6)
-  server: 2001:bc8:32d7:17b::12
-  port: 22000
-  password: dongtaiwang.com
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-- type: hysteria2
-  name: 🇫🇷_FR_法国_IPV6 (7)
-  server: 2001:bc8:32d7:17b::14
-  port: 22000
-  password: dongtaiwang.com
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
 - type: vless
-  name: 🇯🇵_JP_日本_IPV4
-  server: 45.63.127.213
-  port: 443
-  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
-  tls: true
-  servername: itunes.apple.com
-  sni: itunes.apple.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: "D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA"
-    short-id: "b68f7194"
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- type: vless
-  name: 🇺🇸_US_美国_IPV4 (15)
+  name: 🇺🇸_US_美国_IPV4 (16)
   server: 172.235.32.253
   port: 443
   uuid: 62fe4c8e-2620-478c-9c39-3d4e12848ff4
@@ -337,7 +284,7 @@ proxies:
     headers:
       Host: itunes.apple.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (16)
+  name: 🇺🇸_US_美国_IPV4 (17)
   server: 137.175.82.42
   port: 20022
   password: dongtaiwang.com
@@ -361,16 +308,6 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: anytls
-  name: 🇭🇰_HK_香港_IPV4
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- type: anytls
   name: 🇹🇼_TW_台湾_IPV4 (2)
   server: rtifgjdr.df6h451rh.xin
   port: 443
@@ -379,6 +316,89 @@ proxies:
   servername: docs.microsoft.com
   sni: docs.microsoft.com
   skip-cert-verify: true
+- type: anytls
+  name: 🇭🇰_HK_香港_IPV4
+  server: ibsdsf.df6h451rh.xin
+  port: 443
+  password: 2902c46c8493
+  tls: true
+  servername: docs.microsoft.com
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+- type: hysteria
+  name: 🇺🇸_US_美国_IPV4 (18)
+  server: 137.175.82.41
+  port: 20022
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: hysteria
+  name: 🇺🇸_US_美国_IPV4 (19)
+  server: 38.6.222.132
+  port: 11008
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: hysteria
+  name: 🇺🇸_US_美国_IPV4 (20)
+  server: 38.6.222.131
+  port: 11008
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: vmess
+  name: 🇺🇸 机场推荐:dafei.de 美国 89_IPV4
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- type: vmess
+  name: 🇺🇸 机场推荐:dafei.de 美国 15_IPV4
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
 - type: hysteria
   name: 🇺🇸_US_美国_IPV4_2
   server: 38.174.184.195
@@ -458,8 +478,26 @@ proxies:
   servername: cn.cremedelamer.com
   sni: cn.cremedelamer.com
   skip-cert-verify: true
-- type: hysteria
+- type: vless
   name: 🇺🇸_US_美国_IPV4 (7)_2
+  server: 172.235.50.209
+  port: 443
+  uuid: 1d53bb9d-5c26-4706-b067-a09df0d22578
+  tls: true
+  servername: itunes.apple.com
+  sni: itunes.apple.com
+  skip-cert-verify: false
+  client-fingerprint: chrome
+  reality-opts:
+    public-key: "eHN-Pl9ZQX_SHlIYSUWV-YF4BHDo2d2zKRC4FPF-HTU"
+    short-id: "0c2ca327"
+  network: ws
+  ws-opts:
+    path: /ws
+    headers:
+      Host: itunes.apple.com
+- type: hysteria
+  name: 🇺🇸_US_美国_IPV4 (8)_2
   server: 137.175.82.41
   port: 25674
   password: dongtaiwang.com
@@ -473,7 +511,7 @@ proxies:
   down: '20'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (8)_2
+  name: 🇺🇸_US_美国_IPV4 (9)_2
   server: 137.175.82.41
   port: 25673
   password: dongtaiwang.com
@@ -487,7 +525,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (9)_2
+  name: 🇺🇸_US_美国_IPV4 (10)_2
   server: 137.175.82.41
   port: 25672
   password: dongtaiwang.com
@@ -501,7 +539,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (10)_2
+  name: 🇺🇸_US_美国_IPV4 (11)_2
   server: 137.175.82.41
   port: 25671
   password: dongtaiwang.com
@@ -515,7 +553,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (11)_2
+  name: 🇺🇸_US_美国_IPV4 (12)_2
   server: 137.175.82.41
   port: 45678
   password: dongtaiwang.com
@@ -529,7 +567,7 @@ proxies:
   down: '55'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (12)_2
+  name: 🇺🇸_US_美国_IPV4 (13)_2
   server: 204.202.24.22
   port: 35678
   password: dongtaiwang.com
@@ -543,7 +581,7 @@ proxies:
   down: '20'
   auth-str: dongtaiwang.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (13)_2
+  name: 🇺🇸_US_美国_IPV4 (14)_2
   server: 204.202.24.21
   port: 35678
   password: dongtaiwang.com
@@ -586,21 +624,6 @@ proxies:
   network: grpc
   grpc-opts:
     grpc-service-name: 929bd1552ca3
-- type: vless
-  name: 🇺🇦_UA_乌克兰_IPV4_2
-  server: 91.196.163.185
-  port: 443
-  uuid: fda89998-7e9a-4494-857a-cd0d00661b58
-  tls: true
-  servername: uk1.connectsuite.org
-  sni: uk1.connectsuite.org
-  skip-cert-verify: false
-  client-fingerprint: firefox
-  network: ws
-  ws-opts:
-    path: /cdn-cgi/ws
-    headers:
-      Host: uk1.connectsuite.org
 - type: hysteria2
   name: 🇫🇷_FR_法国_IPV6_2
   server: 2001:bc8:32d7:17b::6
@@ -621,24 +644,6 @@ proxies:
   skip-cert-verify: true
 - type: hysteria2
   name: 🇫🇷_FR_法国_IPV6 (3)_2
-  server: 2001:bc8:32d7:17b::11
-  port: 22000
-  password: dongtaiwang.com
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-- type: hysteria2
-  name: 🇫🇷_FR_法国_IPV6 (4)_2
-  server: 2001:bc8:32d7:17b::13
-  port: 22000
-  password: dongtaiwang.com
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-- type: hysteria2
-  name: 🇫🇷_FR_法国_IPV6 (5)_2
   server: 2001:bc8:32d7:17b::4
   port: 22000
   password: dongtaiwang.com
@@ -647,7 +652,7 @@ proxies:
   sni: www.microsoft.com
   skip-cert-verify: true
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (14)_2
+  name: 🇺🇸_US_美国_IPV4 (15)_2
   server: 204.202.24.20
   port: 35678
   password: dongtaiwang.com
@@ -660,46 +665,8 @@ proxies:
   up: '100'
   down: '100'
   auth-str: dongtaiwang.com
-- type: hysteria2
-  name: 🇫🇷_FR_法国_IPV6 (6)_2
-  server: 2001:bc8:32d7:17b::12
-  port: 22000
-  password: dongtaiwang.com
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
-  alpn:
-  - h3
-- type: hysteria2
-  name: 🇫🇷_FR_法国_IPV6 (7)_2
-  server: 2001:bc8:32d7:17b::14
-  port: 22000
-  password: dongtaiwang.com
-  tls: true
-  servername: www.microsoft.com
-  sni: www.microsoft.com
-  skip-cert-verify: true
 - type: vless
-  name: 🇯🇵_JP_日本_IPV4_2
-  server: 45.63.127.213
-  port: 443
-  uuid: 73b158d1-ee95-4970-ab37-aa2609612e9f
-  tls: true
-  servername: itunes.apple.com
-  sni: itunes.apple.com
-  skip-cert-verify: false
-  client-fingerprint: chrome
-  reality-opts:
-    public-key: "D5omReftZmNLnHevok5eDP9GvOh3wzXCWMxWcytVFWA"
-    short-id: "b68f7194"
-  network: ws
-  ws-opts:
-    path: /ws
-    headers:
-      Host: itunes.apple.com
-- type: vless
-  name: 🇺🇸_US_美国_IPV4 (15)_2
+  name: 🇺🇸_US_美国_IPV4 (16)_2
   server: 172.235.32.253
   port: 443
   uuid: 62fe4c8e-2620-478c-9c39-3d4e12848ff4
@@ -717,7 +684,7 @@ proxies:
     headers:
       Host: itunes.apple.com
 - type: hysteria
-  name: 🇺🇸_US_美国_IPV4 (16)_2
+  name: 🇺🇸_US_美国_IPV4 (17)_2
   server: 137.175.82.42
   port: 20022
   password: dongtaiwang.com
@@ -741,16 +708,6 @@ proxies:
   skip-cert-verify: true
   client-fingerprint: chrome
 - type: anytls
-  name: 🇭🇰_HK_香港_IPV4_2
-  server: 5641sdds.df6h451rh.xin
-  port: 443
-  password: 0324fbc29561
-  tls: true
-  servername: images.ctfassets.net
-  sni: images.ctfassets.net
-  skip-cert-verify: true
-  client-fingerprint: chrome
-- type: anytls
   name: 🇹🇼_TW_台湾_IPV4 (2)_2
   server: rtifgjdr.df6h451rh.xin
   port: 443
@@ -759,3 +716,86 @@ proxies:
   servername: docs.microsoft.com
   sni: docs.microsoft.com
   skip-cert-verify: true
+- type: anytls
+  name: 🇭🇰_HK_香港_IPV4_2
+  server: ibsdsf.df6h451rh.xin
+  port: 443
+  password: 2902c46c8493
+  tls: true
+  servername: docs.microsoft.com
+  sni: docs.microsoft.com
+  skip-cert-verify: true
+- type: hysteria
+  name: 🇺🇸_US_美国_IPV4 (18)_2
+  server: 137.175.82.41
+  port: 20022
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: hysteria
+  name: 🇺🇸_US_美国_IPV4 (19)_2
+  server: 38.6.222.132
+  port: 11008
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: hysteria
+  name: 🇺🇸_US_美国_IPV4 (20)_2
+  server: 38.6.222.131
+  port: 11008
+  password: dongtaiwang.com
+  tls: true
+  servername: bing.com
+  sni: bing.com
+  skip-cert-verify: true
+  alpn:
+  - h3
+  up: '11'
+  down: '55'
+  auth-str: dongtaiwang.com
+- type: vmess
+  name: 🇺🇸 机场推荐:dafei.de 美国 89_IPV4_2
+  server: 188.114.99.137
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
+- type: vmess
+  name: 🇺🇸 机场推荐:dafei.de 美国 15_IPV4_2
+  server: 172.67.190.164
+  port: 443
+  uuid: 6a89a215-22bf-4bd7-9642-b95b2e09583a
+  cipher: auto
+  alterId: 0
+  tls: true
+  servername: guanwang.awsno.com
+  sni: guanwang.awsno.com
+  client-fingerprint: chrome
+  network: ws
+  ws-opts:
+    path: /hls/cctv5phd.m3u8
+    headers:
+      Host: guanwang.awsno.com
